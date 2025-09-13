@@ -19,7 +19,7 @@ import {
 } from 'lucide-react'
 import { fadeInUp, staggerContainer, scaleIn } from '@/lib/utils'
 
-const categories = ['All', 'Web App', 'Mobile App', 'API', 'Tool']
+const categories = ['All', 'Library', 'Game']
 
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState('All')

@@ -26,7 +26,7 @@ const categoryIcons = {
   DevOps: Settings,
   Mobile: Smartphone,
   Design: Palette,
-  Other: Lightbulb
+  "Version Control & Testing": Lightbulb
 }
 
 const levelColors = {
@@ -69,7 +69,7 @@ export default function About() {
             <h2 className="text-4xl lg:text-5xl font-bold gradient-text">
               Crafting Digital Experiences
             </h2>
-            <p className="text-xl text-white max-w-3xl mx-auto">
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
               Passionate about creating innovative solutions that make a difference. 
               I combine technical expertise with creative thinking to build exceptional digital products.
             </p>
@@ -104,7 +104,7 @@ export default function About() {
                       <highlight.icon className="w-8 h-8 text-white" />
                     </div>
                     <h3 className="text-xl font-semibold text-white">{highlight.title}</h3>
-                    <p className="text-white">{highlight.description}</p>
+                    <p className="text-gray-300 leading-relaxed">{highlight.description}</p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -114,8 +114,8 @@ export default function About() {
           {/* Skills Section */}
           <motion.div variants={fadeInUp} className="space-y-8">
             <div className="text-center">
-              <h3 className="text-3xl font-bold mb-4">Technical Skills</h3>
-              <p className="text-white">
+              <h3 className="text-3xl font-bold mb-4 text-white">Technical Skills</h3>
+              <p className="text-gray-300 leading-relaxed">
                 Technologies and tools I use to bring ideas to life
               </p>
             </div>
@@ -167,7 +167,7 @@ export default function About() {
           <motion.div variants={fadeInUp} className="space-y-8">
             <div className="text-center">
               <h3 className="text-3xl font-bold mb-4 text-white">Education</h3>
-              <p className="text-white">
+              <p className="text-gray-300 leading-relaxed">
                 Academic foundation and continuous learning journey
               </p>
             </div>
@@ -191,7 +191,7 @@ export default function About() {
                             <p className="text-green-400 font-medium">{edu.institution}</p>
                           </div>
                           
-                          <div className="flex flex-wrap items-center gap-4 text-sm text-white">
+                          <div className="flex flex-wrap items-center gap-4 text-sm text-gray-300">
                             <span>{edu.duration}</span>
                             <span>•</span>
                             <span>{edu.location}</span>
@@ -216,10 +216,10 @@ export default function About() {
 
                           {edu.coursework && (
                             <div className="space-y-2">
-                              <p className="text-sm font-medium text-white">Relevant Coursework:</p>
+                              <p className="text-sm font-medium text-gray-300">Relevant Coursework:</p>
                               <div className="flex flex-wrap gap-2">
                                 {edu.coursework.slice(0, 6).map((course) => (
-                                  <Badge key={course} variant="outline" className="text-xs text-white border-gray-600">
+                                  <Badge key={course} variant="outline" className="text-xs text-gray-300 border-gray-600">
                                     {course}
                                   </Badge>
                                 ))}

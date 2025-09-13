@@ -37,7 +37,7 @@ export interface Certificate {
 
 export interface Skill {
   name: string
-  category: 'Frontend' | 'Backend' | 'Database' | 'DevOps' | 'Mobile' | 'Design' | 'Other'
+  category: 'Frontend' | 'Backend' | 'Database' | 'DevOps' | 'Mobile' | 'Design' | 'Version Control & Testing'
   level: 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert'
   icon?: string
   color?: string
@@ -75,7 +75,7 @@ export interface Project {
   live?: string
   demo?: string
   status: 'Completed' | 'In Progress' | 'Planned'
-  category: 'Web App' | 'Mobile App' | 'API' | 'Library' | 'Tool' | 'Game' | 'Other'
+  category: 'Library' | 'Game' | 'Other'
   highlighted: boolean
 }
 
@@ -212,13 +212,10 @@ export const skills: Skill[] = [
   { name: "Tailwind CSS", category: "Frontend", level: "Expert", icon: "🎨", color: "#06B6D4" },
   { name: "HTML5", category: "Frontend", level: "Expert", icon: "🟠", color: "#E34F26" },
   { name: "CSS3", category: "Frontend", level: "Expert", icon: "🔵", color: "#1572B6" },
-  { name: "React Native", category: "Frontend", level: "Advanced", icon: "📱", color: "#61DAFB" },
 
   // Backend Development
   { name: "Node.js", category: "Backend", level: "Expert", icon: "🟢", color: "#339933" },
   { name: "Express.js", category: "Backend", level: "Expert", icon: "🚂", color: "#000000" },
-  { name: "Java", category: "Backend", level: "Intermediate", icon: "☕", color: "#ED8B00" },
-  { name: "C++", category: "Backend", level: "Intermediate", icon: "⚙️", color: "#00599C" },
 
   // Database & Storage
   { name: "MongoDB", category: "Database", level: "Expert", icon: "🍃", color: "#47A248" },
@@ -234,13 +231,15 @@ export const skills: Skill[] = [
   // Design & Tools
   { name: "Figma", category: "Design", level: "Expert", icon: "🎨", color: "#F24E1E" },
 
-  // Development Tools & Other
-  { name: "Git", category: "Other", level: "Expert", icon: "🌿", color: "#F05032" },
-  { name: "GitHub", category: "Other", level: "Expert", icon: "🐱", color: "#181717" },
-  { name: "Jira", category: "Other", level: "Advanced", icon: "�", color: "#0052CC" },
-  { name: "Kontent.ai", category: "Other", level: "Advanced", icon: "📝", color: "#00C4CC" },
-  { name: "Playwright", category: "Other", level: "Advanced", icon: "🎭", color: "#2EAD33" },
-  { name: "Jest", category: "Other", level: "Advanced", icon: "�", color: "#C21325" },
+  // Version Control & Testing
+  { name: "Git", category: "Version Control & Testing", level: "Expert", icon: "🌿", color: "#F05032" },
+  { name: "GitHub", category: "Version Control & Testing", level: "Expert", icon: "🐱", color: "#181717" },
+  { name: "Playwright", category: "Version Control & Testing", level: "Advanced", icon: "🎭", color: "#2EAD33" },
+  { name: "Jest", category: "Version Control & Testing", level: "Advanced", icon: "🧪", color: "#C21325" },
+  
+  // Development Tools & CMS
+  { name: "Jira", category: "DevOps", level: "Advanced", icon: "📋", color: "#0052CC" },
+  { name: "Kontent.ai", category: "DevOps", level: "Advanced", icon: "📝", color: "#00C4CC" },
 ]
 
 // Professional Experience
@@ -348,7 +347,7 @@ export const projects: Project[] = [
     github: "https://github.com/YashDaga17/newsapp",
     live: "https://yashdaga17.github.io/newsapp/",
     status: "Completed",
-    category: "Web App",
+    category: "Other",
     highlighted: true
   },
   {
@@ -373,7 +372,7 @@ export const projects: Project[] = [
     github: "https://github.com/YashDaga17/text-util-react",
     live: "https://yashdaga17.github.io/Text-Util-React/",
     status: "Completed", 
-    category: "Web App",
+    category: "Other",
     highlighted: true
   },
   {
@@ -398,7 +397,7 @@ export const projects: Project[] = [
     github: "https://github.com/YashDaga17/bigtree-recruitment",
     live: "https://bigtreegroup.ca/",
     status: "Completed",
-    category: "Web App", 
+    category: "Other", 
     highlighted: true
   }
 ]
