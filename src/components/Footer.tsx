@@ -8,7 +8,6 @@ import {
   Twitter, 
   Instagram,
   Mail,
-  Phone,
   MapPin,
   Heart,
   Code,
@@ -77,15 +76,6 @@ export default function Footer() {
                       className="hover:text-white transition-colors"
                     >
                       {personalInfo.email}
-                    </a>
-                  </div>
-                  <div className="flex items-center gap-2 text-gray-400">
-                    <Phone className="w-4 h-4" />
-                    <a 
-                      href={`tel:${personalInfo.phone}`}
-                      className="hover:text-white transition-colors"
-                    >
-                      {personalInfo.phone}
                     </a>
                   </div>
                   <div className="flex items-center gap-2 text-gray-400">

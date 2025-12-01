@@ -20,7 +20,7 @@ import {
   Clock,
   Globe
 } from 'lucide-react'
-import { fadeInUp, staggerContainer, scaleIn } from '@/lib/utils'
+import { fadeInUp, staggerContainer } from '@/lib/utils'
 
 export default function Hackathons() {
   const [displayCount, setDisplayCount] = useState(2)
@@ -81,7 +81,7 @@ export default function Hackathons() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {displayedHackathons.map((hackathon, index) => (
+          {displayedHackathons.map((hackathon) => (
             <div key={hackathon.id}>
               <Card className="group h-full bg-gray-900/50 border-gray-700/50 overflow-hidden hover:bg-gray-900/70 hover:border-gray-600/50 transition-all duration-500">
                 {/* Header */}

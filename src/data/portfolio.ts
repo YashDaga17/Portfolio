@@ -185,7 +185,7 @@ export const personalInfo: PersonalInfo = {
   description: "Software Developer with 2+ years of experience in React.js, Next.js, TypeScript, Azure, and REST APIs. Skilled in building scalable web applications, Agile workflows, UI/UX design, and performance optimization with tools like GitHub, Figma, and Kontent.ai.",
   location: "HSR Layout, Bengaluru, Karnataka",
   email: "dagayash17@gmail.com",
-  phone: "9535417493",
+  phone: "",
   avatar: "/professional_avtar.png",
   resume: "https://drive.google.com/file/d/1Ir_bODg0SSnRjrYHycel30ml9s5YWVI0/view?usp=drive_link",
   social: {
@@ -247,41 +247,37 @@ export const experience: Experience[] = [
   {
     id: "exp1",
     company: "Elanco",
-    position: "Trainee Engineer",
+    position: "Software Engineer",
     duration: "Sep 2024 - Present",
     startDate: "2024-09",
     location: "Bengaluru, Karnataka",
     type: "Full-time",
-    description: "Working on Next.js applications with Azure, TypeScript, Tailwind, Kontent.ai, and implementing performance optimizations and new features.",
+    description: "Developing TypeScript and Next.js applications with Azure, Tailwind CSS, Kontent.ai, implementing performance optimizations, and building scalable frontend components with comprehensive test coverage.",
     achievements: [
-      "Implemented detailed logging using Azure AppInsights to accelerate debugging and improve issue traceability across production systems",
-      "Refactored reusable Alert component, improving code readability, reducing test complexity, and enabling faster validation",
-      "Migrated and modularized key components to TypeScript in the Portfolio project, improving type safety and performance",
-      "Devised a dynamic Bazaarvoice Reviews Widget component to fetch and display product reviews using Kontent.ai",
-      "Created and deployed CMS content types (e.g., Ratings, SKU Provider) in Kontent.ai using Mac CLI commands",
-      "Engineered SKU selector integration with Pear Commerce and review widgets, allowing real-time updates",
-      "Refactored and modularized the Lister Service into separate layers (API, Model, Client, Server)",
-      "Added client-side pagination to Resource Card Listers using TypeScript and Kontent.ai"
+      "Developed SKU TypeScript Frontend components by integrating Pear Commerce and Bazaarvoice reviews API, enabling listing reviews on Elanco products",
+      "Refactored an internal Lister service in Next.js into modular components (API, models, clients, server) with comprehensive Jest test coverage, reducing technical debt and improving maintainability",
+      "Optimized user experience by implementing pagination for Resource Card Listers, improving page load speed and enabling scalable navigation of large datasets",
+      "Streamlined debugging and maintenance by introducing Azure AppInsights logging and automating CMS content type deployments via CLI"
     ],
-    technologies: ["Next.js", "Azure", "TypeScript", "Tailwind CSS", "Kontent.ai", "Jira", "Playwright"],
+    technologies: ["TypeScript", "Next.js", "Tailwind CSS", "Kontent.ai", "Playwright", "Jest", "Azure"],
     companyUrl: "https://elanco.com"
   },
   {
     id: "exp2",
     company: "Timechain Labs",
-    position: "Open Source Contributor",
+    position: "Software Intern",
     duration: "Jul 2023 - Nov 2023",
     startDate: "2023-07",
     endDate: "2023-11",
     location: "Hyderabad, Telangana",
-    type: "Contract",
-    description: "Contributed to open source blockchain projects and completed Bitcoin fundamentals certification.",
+    type: "Internship",
+    description: "Designed website interfaces in Figma and executed responsive React components, translating visual designs into functional code while contributing to blockchain protocol research and project development.",
     achievements: [
-      "Completed comprehensive Bitcoin Basics: Protocols and Design course certification",
-      "Conducted in-depth research on blockchain protocols and contributed to project development",
+      "Designed website interfaces in Figma and executed responsive React components, translating visual designs into functional code",
+      "Contributed to blockchain protocol research and project development",
       "Crafted custom React scripts to consolidate HTML/CSS associated with website design"
     ],
-    technologies: ["React", "Figma", "Blockchain", "Bitcoin Protocol"],
+    technologies: ["React", "Figma"],
     companyUrl: "https://timechainlabs.io"
   },
   {
@@ -291,34 +287,32 @@ export const experience: Experience[] = [
     duration: "Nov 2022 - Jul 2023",
     startDate: "2022-11",
     endDate: "2023-07",
-    location: "Patna, Bihar (Remote)",
+    location: "Remote",
     type: "Internship",
-    description: "Researched blockchain applications in healthcare and designed platform prototypes.",
+    description: "Co-authored white paper on blockchain-based anonymous chat solutions and formed medium-fidelity prototype in Figma, demonstrating end-to-end research and design capabilities for innovative healthcare applications.",
     achievements: [
-      "Contributed to a white paper on Anonymous chat application using blockchain research",
-      "Utilized Figma to craft captivating medium fidelity prototype for EJY Health platform",
-      "Showcased seamless integration points and essential functionalities for healthcare platform"
+      "Co-authored white paper on blockchain-based anonymous chat solutions",
+      "Formed medium-fidelity prototype in Figma demonstrating end-to-end research and design capabilities",
+      "Showcased seamless integration points and essential functionalities for innovative healthcare applications"
     ],
-    technologies: ["Blockchain", "Web3", "Figma", "Research", "Healthcare Tech"],
+    technologies: ["Blockchain", "Web3", "Figma"],
     companyUrl: "https://credential.certifyme.online/verify/89a8074c3004"
   },
   {
     id: "exp4",
-    company: "Harmony OS",
+    company: "ApplibCommunity by Harmony OS",
     position: "App Development Intern",
     duration: "Sep 2021 - Jun 2022",
     startDate: "2021-09",
     endDate: "2022-06",
     location: "Bengaluru, Karnataka (Remote)",
     type: "Internship",
-    description: "Developed mobile applications and libraries for HarmonyOS ecosystem.",
+    description: "Built custom Typeface Library with optimized font rendering and deployed smartwatch interface with real-time weather data integration using OpenWeatherAPI.",
     achievements: [
-      "Programmed a custom Typeface Library, seamlessly integrating fonts to enhance interface aesthetics",
-      "Created visually engaging user experience resulting in improved app aesthetics",
-      "Refined and executed Smart Watch Design with real-time weather updates using OpenWeatherAPI",
-      "Developed healthcare technology showcasing systematic approach"
+      "Built custom Typeface Library with optimized font rendering, reducing app load time and improving text readability scores",
+      "Deployed smartwatch interface with real-time weather data integration using OpenWeatherAPI"
     ],
-    technologies: ["JavaScript", "Java", "HarmonyOS", "Mobile Development", "OpenWeatherAPI"],
+    technologies: ["JavaScript", "Java", "Android Studio", "DevEcoStudio"],
     companyUrl: "https://github.com/applibgroup"
   }
 ]
@@ -328,7 +322,7 @@ export const projects: Project[] = [
   {
     id: "proj1",
     title: "NewsApp",
-    description: "Real-time news application integrating NewsAPI to fetch and display categorized news (Tech, Sports, Business). Implemented infinite scrolling and responsive UI.",
+    description: "Delivered real-time news application integrating NewsAPI to fetch and display categorized news (Tech, Sports, Business) with infinite scrolling and responsive UI.",
     longDescription: "NewsApp is a comprehensive news platform that provides real-time news updates across various categories. Built with React and Bootstrap, it integrates with NewsAPI to fetch the latest articles and implements infinite scrolling for smooth user experience.",
     image: "/projects/newsapp.jpg",
     images: ["/projects/newsapp.jpg"],
@@ -377,6 +371,32 @@ export const projects: Project[] = [
   },
   {
     id: "proj3",
+    title: "CareerBoost",
+    description: "Next-generation AI career platform leveraging Next.js and Google Gemini API, delivering automated resume analysis, ATS optimization scoring, and personalized interview coaching.",
+    longDescription: "CareerBoost is a comprehensive AI-powered career advancement platform built with Next.js and Google Gemini API. It provides students and professionals with automated resume analysis, ATS optimization scoring, and personalized interview coaching to enhance their career prospects.",
+    image: "/projects/careerboost.jpg",
+    images: ["/projects/careerboost.jpg"],
+    technologies: ["TypeScript", "Next.js", "Shadcn", "Gemini API", "Adsense", "Vercel"],
+    features: [
+      "Automated resume analysis using Google Gemini API",
+      "ATS optimization scoring and recommendations",
+      "Personalized interview coaching and preparation",
+      "Real-time feedback on resume improvements",
+      "Career advancement tracking and insights",
+      "Modern UI with Shadcn components",
+      "Deployed on Vercel for optimal performance"
+    ],
+    challenges: "Integrating AI-powered analysis with accurate ATS scoring while maintaining fast response times.",
+    solution: "Leveraged Google Gemini API for intelligent analysis and optimized API calls for performance.",
+    impact: "Helping students and professionals optimize their resumes and prepare for interviews effectively",
+    github: "https://github.com/YashDaga17/careerboost",
+    live: "https://careerboost.vercel.app",
+    status: "Completed",
+    category: "Other",
+    highlighted: true
+  },
+  {
+    id: "proj4",
     title: "BigTreeRecruitment",
     description: "Redesigned company landing page from scratch using Figma and converted to responsive React UI using Locofy plugin.",
     longDescription: "Complete redesign of BigTree Recruitment's landing page with modern UI/UX principles. The project involved creating designs in Figma and converting them to a fully responsive React application using Locofy for seamless design-to-code workflow.",
@@ -471,16 +491,14 @@ export const hackathons: Hackathon[] = [
     award: "3rd Prize",
     project: {
       title: "RASEED",
-      description: "AI-powered assistant that snaps, scans, and instantly analyzes receipts.",
-      technologies: ["AI/ML", "Computer Vision", "React", "Node.js"],
+      description: "Architected AI-powered receipt management platform using Next.js and Google Gemini 2.0, achieving 90%+ accuracy in processing receipts through photos, videos, and live camera for Google Wallet integration.",
+      technologies: ["TypeScript", "Next.js", "Gemini API", "Firebase"],
       github: "https://github.com/YashDaga17/raseed-ai"
     },
     teamSize: 3,
     highlights: [
-      "Won 3rd place in Google Agentic AI hackathon",
-      "Built AI-powered receipt analysis system",
-      "Implemented computer vision for receipt scanning",
-      "Created instant analysis and categorization features"
+      "Architected RASEED, an AI-powered receipt management platform using Next.js and Google Gemini 2.0, achieving 90%+ accuracy in processing receipts through photos, videos, and live camera for Google Wallet integration",
+      "Invented intelligent financial assistant with multilingual support (12+ languages) and automated spending analytics, targeting 200M+ Google Wallet users with personalized financial insights and budget tracking"
     ]
   },
   {
@@ -488,24 +506,22 @@ export const hackathons: Hackathon[] = [
     name: "Protostars Cohort by Hashed Emergent",
     organizer: "Hashed Emergent",
     date: "2024-09",
-    duration: "8 Week Program",
+    duration: "8 Week Hybrid Program",
     location: "Hybrid",
     type: "Hybrid",
     position: "Second Prize Winner",
     award: "2nd Prize",
     project: {
-      title: "Sponsorship Management Platform",
-      description: "User-friendly sponsorship website connecting sponsors and event organizers with interactive tools for efficient sponsorship management.",
-      technologies: ["React", "Node.js"],
+      title: "Sponsorship",
+      description: "Crafted React-based in-game advertising platform that enables brands to create interactive quests within Minecraft servers, targeting 100+ million monthly players through seamless XGaming plugin integration.",
+      technologies: ["React", "JavaScript", "Bootstrap"],
       github: "https://github.com/YashDaga17/Sponsorship",
       demo: "https://yashdaga17.github.io/Sponsorship/"
     },
     teamSize: 4,
     highlights: [
-      "Won 2nd place in 8-week hybrid program",
-      "Built comprehensive sponsorship management platform",
-      "Connected sponsors and event organizers efficiently",
-      "Implemented interactive tools for sponsorship workflows"
+      "Crafted sponsorship, a React-based in-game advertising platform that enables brands to create interactive quests within Minecraft servers, targeting 100+ million monthly players through seamless XGaming plugin integration",
+      "Constructed comprehensive quest management system with reward distribution using JavaScript and Bootstrap, allowing server admins to monetize gameplay while players earn NFTs and in-game assets through branded sponsor interactions"
     ]
   },
   {
@@ -516,20 +532,17 @@ export const hackathons: Hackathon[] = [
     duration: "48 hours",
     location: "Online",
     type: "Online",
-    position: "Winner",
+    position: "First Prize Winner",
     award: "1st Prize",
     project: {
       title: "Pride World",
-      description: "Platform featuring expert guidance and mini sessions for the LGBTQ+ community.",
-      technologies: ["React", "Node.js", "MongoDB", "Express"],
+      description: "Conceptualized 'Pride World' that features expert guidance and mini sessions for the LGBTQ+ community.",
+      technologies: ["React", "JavaScript"],
       github: "https://github.com/YashDaga17/Pride-World"
     },
     teamSize: 3,
     highlights: [
-      "Won 1st place in MLH Make4thon",
-      "Designed platform for LGBTQ+ community support", 
-      "Created expert guidance and session features",
-      "Built inclusive and supportive community platform"
+      "Conceptualized 'Pride World' that features expert guidance and mini sessions for the LGBTQ+ community"
     ]
   },
   {
@@ -568,16 +581,13 @@ export const hackathons: Hackathon[] = [
     award: "2nd Prize",
     project: {
       title: "Med-Gen",
-      description: "Health-focused organ donation app on HarmonyOS platform.",
-      technologies: ["HarmonyOS", "Java", "Mobile Development", "Healthcare"],
+      description: "Developed Med-Gen, a health-focused organ donation app on HarmonyOS platform.",
+      technologies: ["Java", "DevEcoStudio"],
       github: "https://github.com/YashDaga17/Med_Gen"
     },
     teamSize: 2,
     highlights: [
-      "Won 2nd place in app design contest",
-      "Developed healthcare-focused organ donation app",
-      "Built specifically for HarmonyOS platform", 
-      "Addressed organ donation awareness and management"
+      "Developed Med-Gen, a health-focused organ donation app on HarmonyOS platform"
     ]
   }
 ]
