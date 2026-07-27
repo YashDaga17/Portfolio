@@ -1,40 +1,61 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { skills, education } from "@/data/portfolio"
-import { fadeInUp, staggerContainer, scaleIn } from "@/lib/utils"
-import { 
-  GraduationCap, 
-  Award, 
-  Code, 
-  Database, 
-  Server, 
-  Smartphone, 
-  Palette,
-  Settings,
-  Brain,
-  Lightbulb,
-  Target
+import { fadeInUp, scaleIn, staggerContainer } from "@/lib/utils"
+import {
+  Bot,
+  Cloud,
+  Code2,
+  Database,
+  Figma,
+  GitBranch,
+  GraduationCap,
+  Layers3,
+  Server,
+  Smartphone,
+  Workflow,
 } from "lucide-react"
 
 const categoryIcons = {
-  Frontend: Code,
+  Frontend: Code2,
   Backend: Server,
-  Database: Database,
-  DevOps: Settings,
+  Database,
+  DevOps: Cloud,
   Mobile: Smartphone,
-  Design: Palette,
-  "Version Control & Testing": Lightbulb
+  Design: Figma,
+  "Version Control & Testing": GitBranch,
+  "AI & Data": Bot,
 }
 
-const levelColors = {
-  Beginner: "bg-yellow-500/20 text-yellow-700 border-yellow-500/30",
-  Intermediate: "bg-blue-500/20 text-blue-700 border-blue-500/30", 
-  Advanced: "bg-purple-500/20 text-purple-700 border-purple-500/30",
-  Expert: "bg-green-500/20 text-green-700 border-green-500/30"
-}
+const strengths = [
+  {
+    icon: Bot,
+    title: "AI & LLM Integration",
+    description:
+      "I build cost-optimized AI pipelines and autonomous agents using LangChain, Gemini, and Langfuse, integrating LLMs into production-grade platforms.",
+  },
+  {
+    icon: Layers3,
+    title: "Component Architecture",
+    description:
+      "I build reusable React and Next.js components with a focus on maintainability, accessibility, and responsive behavior.",
+  },
+  {
+    icon: Workflow,
+    title: "Production Delivery",
+    description:
+      "I work comfortably across Agile workflows, CMS integrations, REST APIs, testing, and deployment pipelines.",
+  },
+  {
+    icon: Code2,
+    title: "UI Engineering",
+    description:
+      "I care about interfaces that feel clean, fast, and practical for real users, not just impressive in a screenshot.",
+  },
+]
 
 export default function About() {
   const skillsByCategory = skills.reduce((acc, skill) => {
@@ -46,113 +67,78 @@ export default function About() {
   }, {} as Record<string, typeof skills>)
 
   return (
-    <section id="about" className="py-20 lg:py-32 relative">
-      {/* Background Elements */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/4 right-1/4 w-72 h-72 bg-gradient-2 rounded-full opacity-[0.03] blur-3xl" />
-        <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-gradient-4 rounded-full opacity-[0.04] blur-3xl" />
-      </div>
-
-      <div className="container-fluid">
+    <section id="about" className="relative bg-black py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={staggerContainer}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, amount: 0.1 }}
-          className="space-y-16"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.14 }}
+          className="space-y-14"
         >
-          {/* Section Header */}
-          <motion.div variants={fadeInUp} className="text-center space-y-4">
-            <Badge variant="glow" className="text-base font-bold mb-6 px-6 py-2 text-green-400 border-green-400/30 bg-green-400/10 shadow-[0_0_20px_rgba(34,197,94,0.3)]">
-              About Me
+          <motion.div variants={fadeInUp} className="mx-auto max-w-3xl text-center">
+            <Badge className="mb-5 border-emerald-400/25 bg-emerald-400/10 px-4 py-1.5 text-sm text-emerald-200">
+              About
             </Badge>
-            <h2 className="text-4xl lg:text-5xl font-bold gradient-text">
-              Crafting Digital Experiences
+            <h2 className="text-3xl font-bold tracking-normal text-white sm:text-4xl lg:text-5xl">
+              AI-powered engineer with full-stack range
             </h2>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              Passionate about creating innovative solutions that make a difference. 
-              I combine technical expertise with creative thinking to build exceptional digital products.
+            <p className="mt-5 text-base leading-8 text-gray-300 sm:text-lg">
+              I integrate LLMs into robust platforms, build polished frontend experiences,
+              and deliver scalable solutions from pipeline to pixel.
             </p>
           </motion.div>
 
-          {/* Highlights Grid */}
-          <motion.div 
-            variants={staggerContainer}
-            className="grid md:grid-cols-3 gap-6"
-          >
-            {[
-              {
-                icon: Brain,
-                title: "Problem Solver",
-                description: "I love tackling complex challenges and finding elegant solutions through code."
-              },
-              {
-                icon: Target,
-                title: "Result Oriented",
-                description: "Focused on delivering high-quality products that exceed expectations and drive results."
-              },
-              {
-                icon: Lightbulb,
-                title: "Innovation Driven",
-                description: "Always exploring new technologies and approaches to stay ahead of the curve."
-              }
-            ].map((highlight, index) => (
-              <motion.div key={index} variants={scaleIn}>
-                <Card variant="glass" className="text-center h-full">
-                  <CardContent className="p-6 space-y-4">
-                    <div className="w-16 h-16 bg-gradient-cosmic rounded-2xl mx-auto flex items-center justify-center">
-                      <highlight.icon className="w-8 h-8 text-white" />
-                    </div>
-                    <h3 className="text-xl font-semibold text-white">{highlight.title}</h3>
-                    <p className="text-gray-300 leading-relaxed">{highlight.description}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
+          <motion.div variants={staggerContainer} className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {strengths.map((item) => {
+              const Icon = item.icon
+              return (
+                <motion.div key={item.title} variants={scaleIn}>
+                  <Card className="h-full border-white/10 bg-white/[0.04]">
+                    <CardContent className="p-6">
+                      <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg border border-emerald-400/20 bg-emerald-400/10 text-emerald-300">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <h3 className="text-lg font-semibold text-white">{item.title}</h3>
+                      <p className="mt-3 text-sm leading-7 text-gray-300">{item.description}</p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              )
+            })}
           </motion.div>
 
-          {/* Skills Section */}
-          <motion.div variants={fadeInUp} className="space-y-8">
-            <div className="text-center">
-              <h3 className="text-3xl font-bold mb-4 text-white">Technical Skills</h3>
-              <p className="text-gray-300 leading-relaxed">
-                Technologies and tools I use to bring ideas to life
+          <motion.div variants={fadeInUp} className="space-y-7">
+            <div className="max-w-3xl">
+              <h3 className="text-2xl font-bold text-white sm:text-3xl">Technical Skills</h3>
+              <p className="mt-3 text-gray-300">
+                The main tools I use across product interfaces, API-driven features,
+                testing, CMS work, and deployment.
               </p>
             </div>
 
-            <div className="space-y-8">
+            <div className="grid gap-4 lg:grid-cols-2">
               {Object.entries(skillsByCategory).map(([category, categorySkills]) => {
                 const IconComponent = categoryIcons[category as keyof typeof categoryIcons]
                 return (
                   <motion.div key={category} variants={fadeInUp}>
-                    <Card variant="elevated">
-                      <CardHeader>
-                        <CardTitle className="flex items-center gap-3 text-white text-2xl">
-                          <div className="w-12 h-12 bg-gradient-cosmic rounded-lg flex items-center justify-center">
-                            <IconComponent className="w-6 h-6 text-white" />
+                    <Card className="h-full border-white/10 bg-gray-950/70">
+                      <CardContent className="p-6">
+                        <div className="mb-5 flex items-center gap-3">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-emerald-300">
+                            <IconComponent className="h-5 w-5" />
                           </div>
-                          {category}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="flex flex-wrap gap-3">
+                          <h4 className="text-lg font-semibold text-white">{category}</h4>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
                           {categorySkills.map((skill) => (
-                            <motion.div
+                            <Badge
                               key={skill.name}
-                              whileHover={{ scale: 1.05 }}
-                              whileTap={{ scale: 0.95 }}
+                              variant="outline"
+                              className="border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm font-medium text-gray-200"
                             >
-                              <Badge 
-                                variant="outline" 
-                                className={`${levelColors[skill.level]} transition-all hover:shadow-lg cursor-default text-base px-4 py-2`}
-                              >
-                                <span className="mr-2 text-lg">{skill.icon}</span>
-                                {skill.name}
-                                <span className="ml-2 text-sm opacity-70">
-                                  {skill.level}
-                                </span>
-                              </Badge>
-                            </motion.div>
+                              {skill.name}
+                            </Badge>
                           ))}
                         </div>
                       </CardContent>
@@ -163,69 +149,55 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Education Section */}
-          <motion.div variants={fadeInUp} className="space-y-8">
-            <div className="text-center">
-              <h3 className="text-3xl font-bold mb-4 text-white">Education</h3>
-              <p className="text-gray-300 leading-relaxed">
-                Academic foundation and continuous learning journey
+          <motion.div variants={fadeInUp} className="space-y-7">
+            <div className="max-w-3xl">
+              <h3 className="text-2xl font-bold text-white sm:text-3xl">Education</h3>
+              <p className="mt-3 text-gray-300">
+                Academic background with a computer science foundation and practical
+                coursework across systems, data, web, and cloud.
               </p>
             </div>
 
-            <div className="grid gap-6">
+            <div className="grid gap-4">
               {education.map((edu) => (
                 <motion.div key={edu.id} variants={scaleIn}>
-                  <Card variant="glass" className="hover:shadow-xl transition-all duration-300">
+                  <Card className="border-white/10 bg-white/[0.04]">
                     <CardContent className="p-6">
-                      <div className="flex flex-col lg:flex-row lg:items-center gap-6">
-                        <div className="flex-shrink-0">
-                          <div className="w-16 h-16 bg-gradient-cosmic rounded-2xl flex items-center justify-center">
-                            <GraduationCap className="w-8 h-8 text-white" />
-                          </div>
+                      <div className="flex flex-col gap-5 md:flex-row md:items-start">
+                        <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg border border-sky-400/20 bg-sky-400/10 text-sky-300">
+                          <GraduationCap className="h-6 w-6" />
                         </div>
-                        
-                        <div className="flex-1 space-y-3">
-                          <div>
-                            <h4 className="text-xl font-semibold text-white">{edu.degree}</h4>
-                            <p className="text-lg text-white">{edu.field}</p>
-                            <p className="text-green-400 font-medium">{edu.institution}</p>
+
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between">
+                            <div>
+                              <h4 className="text-xl font-semibold text-white">
+                                {edu.degree} in {edu.field}
+                              </h4>
+                              <p className="mt-1 font-medium text-emerald-300">{edu.institution}</p>
+                            </div>
+                            <div className="text-sm text-gray-400 lg:text-right">
+                              <p>{edu.duration}</p>
+                              <p>{edu.location}</p>
+                            </div>
                           </div>
-                          
-                          <div className="flex flex-wrap items-center gap-4 text-sm text-gray-300">
-                            <span>{edu.duration}</span>
-                            <span>•</span>
-                            <span>{edu.location}</span>
+
+                          <div className="mt-4 flex flex-wrap gap-2">
                             {edu.gpa && (
-                              <>
-                                <span>•</span>
-                                <span>GPA: {edu.gpa}</span>
-                              </>
+                              <Badge className="border-white/10 bg-white/[0.04] text-gray-200">
+                                GPA: {edu.gpa}
+                              </Badge>
                             )}
+                            {edu.coursework.slice(0, 6).map((course) => (
+                              <Badge
+                                key={course}
+                                variant="outline"
+                                className="border-white/10 bg-gray-950 text-gray-300"
+                              >
+                                {course}
+                              </Badge>
+                            ))}
                           </div>
-
-                          {edu.honors && edu.honors.length > 0 && (
-                            <div className="flex flex-wrap gap-2">
-                              {edu.honors.map((honor) => (
-                                <Badge key={honor} variant="success" className="text-xs">
-                                  <Award className="w-3 h-3 mr-1" />
-                                  {honor}
-                                </Badge>
-                              ))}
-                            </div>
-                          )}
-
-                          {edu.coursework && (
-                            <div className="space-y-2">
-                              <p className="text-sm font-medium text-gray-300">Relevant Coursework:</p>
-                              <div className="flex flex-wrap gap-2">
-                                {edu.coursework.slice(0, 6).map((course) => (
-                                  <Badge key={course} variant="outline" className="text-xs text-gray-300 border-gray-600">
-                                    {course}
-                                  </Badge>
-                                ))}
-                              </div>
-                            </div>
-                          )}
                         </div>
                       </div>
                     </CardContent>

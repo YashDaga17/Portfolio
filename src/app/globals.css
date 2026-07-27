@@ -29,7 +29,7 @@
     --chart-3: 0 0% 20%;
     --chart-4: 120 60% 50%;
     --chart-5: 90 60% 50%;
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
     /* Green-focused Gradient Variables */
     --gradient-1: linear-gradient(135deg, #10b981 0%, #047857 100%);

@@ -1,347 +1,214 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
-import { ArrowRight, Download, Mail, Github, Linkedin, Twitter, MapPin, Users } from "lucide-react"
+import {
+  ArrowRight,
+  BriefcaseBusiness,
+  Code2,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Sparkles,
+  Trophy,
+  Twitter,
+} from "lucide-react"
+import { personalInfo } from "@/data/portfolio"
 import { getAssetPath } from "@/lib/config"
 
 const roles = [
-  "Full-Stack Developer",
-  "React Specialist", 
-  "Node.js Expert",
-  "Cloud Architect",
-  "Tech Innovator",
-  "Problem Solver"
+  "AI Engineer & LLM Integrator",
+  "React + Next.js Developer",
+  "TypeScript & Python Engineer",
+  "Full-Stack Web Developer",
 ]
 
-const personalInfo = {
-  name: "Yash Daga",
-  title: "Software Developer", 
-  description: "Software Developer with 2+ years of experience in React.js, Next.js, TypeScript, Azure, and REST APIs. Skilled in building scalable web applications, Agile workflows, UI/UX design, and performance optimization with tools like GitHub, Figma, and Kontent.ai.",
-  location: "HSR Layout, Bengaluru, Karnataka",
-  avatar: getAssetPath("/professional_avtar.png"),
-  resume: "https://drive.google.com/file/d/1Ir_bODg0SSnRjrYHycel30ml9s5YWVI0/view?usp=drive_link",
-  stats: {
-    experience: "1+",
-    projects: "10+", 
-    technologies: "15+",
-    contributions: "50+"
+const heroStats = [
+  {
+    label: "Years experience",
+    value: personalInfo.stats.experience,
+    icon: BriefcaseBusiness,
+    className: "border-emerald-500/20 bg-emerald-500/10 text-emerald-300",
   },
-  social: {
-    github: "https://github.com/YashDaga17",
-    linkedin: "https://linkedin.com/in/yashdaga17",
-    twitter: "https://x.com/yash_17_"
-  }
-}
+  {
+    label: "Projects built",
+    value: personalInfo.stats.projects,
+    icon: Code2,
+    className: "border-sky-500/20 bg-sky-500/10 text-sky-300",
+  },
+  {
+    label: "Core technologies",
+    value: personalInfo.stats.technologies,
+    icon: Sparkles,
+    className: "border-violet-500/20 bg-violet-500/10 text-violet-300",
+  },
+  {
+    label: "Hackathon wins",
+    value: personalInfo.stats.contributions,
+    icon: Trophy,
+    className: "border-amber-500/20 bg-amber-500/10 text-amber-300",
+  },
+]
+
+const socialLinks = [
+  { icon: Github, href: personalInfo.social.github, label: "GitHub" },
+  { icon: Linkedin, href: personalInfo.social.linkedin, label: "LinkedIn" },
+  { icon: Twitter, href: personalInfo.social.twitter, label: "X" },
+]
 
 export default function Hero() {
   const [currentRole, setCurrentRole] = useState(0)
-  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
     const interval = setInterval(() => {
       setCurrentRole((prev) => (prev + 1) % roles.length)
-    }, 3000)
+    }, 3200)
 
     return () => clearInterval(interval)
   }, [])
 
-  if (!mounted) return null
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-950 via-black to-gray-900">
-      {/* Animated Background */}
-      <div className="absolute inset-0 -z-10">
-        <motion.div
-          className="absolute top-1/4 left-1/4 w-20 h-20 bg-gradient-to-r from-green-400 to-green-600 rounded-full opacity-20 blur-xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            rotate: [0, 180, 360],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "linear"
-          }}
-        />
-        
-        <motion.div
-          className="absolute bottom-1/4 right-1/4 w-32 h-32 bg-gradient-to-r from-gray-600 to-green-500 rounded-xl opacity-15 blur-2xl"
-          animate={{
-            scale: [1.2, 1, 1.2],
-            rotate: [360, 180, 0],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "linear"
-          }}
-        />
-      </div>
+    <section className="relative min-h-[calc(100vh-4rem)] overflow-hidden bg-[#050505]">
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:linear-gradient(to_bottom,black,transparent_92%)]" />
+      <div className="absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent" />
 
-      {/* Main Content */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-screen lg:min-h-0">
-          
-          {/* Left Column - Text Content */}
-          <motion.div 
-            className="space-y-6 lg:space-y-8 text-center lg:text-left order-2 lg:order-1"
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            {/* Greeting */}
-            <motion.div 
-              className="space-y-2"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-            >
-              <div className="flex items-center justify-center lg:justify-start gap-3 mb-4">
-                <motion.div 
-                  className="w-2 h-2 bg-green-500 rounded-full"
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                />
-                <span className="px-3 py-1 bg-white/10 backdrop-blur-sm border border-white/20 text-white rounded-full text-sm font-medium">
-                  <MapPin className="w-3 h-3 mr-1 inline" />
-                  Bengaluru
-                </span>
-              </div>
-              
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-7xl font-bold tracking-tight text-white">
-                Hi, I&apos;m{" "}
-                <span className="bg-gradient-to-r from-green-400 via-white to-green-500 bg-clip-text text-transparent">
-                  {personalInfo.name}
-                </span>
+      <div className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:px-8 lg:py-20">
+        <motion.div
+          className="mx-auto max-w-3xl space-y-8 text-center lg:mx-0 lg:text-left"
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+        >
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5 text-sm font-medium text-emerald-200">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                Building production web experiences
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm text-gray-300">
+                <MapPin className="h-3.5 w-3.5" />
+                Bengaluru, India
+              </span>
+            </div>
+
+            <div className="space-y-4">
+              <h1 className="text-4xl font-bold leading-tight tracking-normal text-white sm:text-5xl lg:text-6xl">
+                {personalInfo.name}
               </h1>
-            </motion.div>
-
-            {/* Dynamic Role */}
-            <motion.div 
-              className="h-12 sm:h-16 flex items-center justify-center lg:justify-start"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-            >
-              <AnimatePresence mode="wait">
-                <motion.h2
-                  key={currentRole}
-                  initial={{ opacity: 0, y: 30, rotateX: -90 }}
-                  animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                  exit={{ opacity: 0, y: -30, rotateX: 90 }}
-                  transition={{ duration: 0.8, ease: "easeInOut" }}
-                  className="text-xl sm:text-2xl lg:text-3xl xl:text-5xl font-semibold text-gray-300"
-                >
-                  {roles[currentRole]}
-                </motion.h2>
-              </AnimatePresence>
-            </motion.div>
-
-            {/* Description */}
-            <motion.p 
-              className="text-lg lg:text-xl text-gray-300 max-w-2xl leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
-            >
-              {personalInfo.description}
-            </motion.p>
-
-            {/* Stats */}
-            <motion.div 
-              className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-4 sm:p-6 w-full sm:w-fit mx-auto lg:mx-0"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.6 }}
-            >
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-4 sm:gap-6 lg:gap-8">
-                <div className="text-center">
-                  <div className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                    {personalInfo.stats.experience}
-                  </div>
-                  <div className="text-xs sm:text-sm text-gray-400">Years Experience</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-                    {personalInfo.stats.projects}
-                  </div>
-                  <div className="text-xs sm:text-sm text-gray-400">Projects Built</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-pink-400 to-red-400 bg-clip-text text-transparent">
-                    {personalInfo.stats.technologies}
-                  </div>
-                  <div className="text-xs sm:text-sm text-gray-400">Technologies</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
-                    {personalInfo.stats.contributions}
-                  </div>
-                  <div className="text-xs sm:text-sm text-gray-400">Contributions</div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Action Buttons */}
-            <motion.div 
-              className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.0, duration: 0.6 }}
-            >
-              <a 
-                href="#projects"
-                className="group px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2 text-sm sm:text-base"
-              >
-                View My Work
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </a>
-              
-              <a 
-                href={personalInfo.resume} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="px-6 sm:px-8 py-3 sm:py-4 border-2 border-gray-400 text-gray-300 font-semibold rounded-xl hover:bg-gray-400 hover:text-gray-900 transition-all duration-300 flex items-center justify-center gap-2 text-sm sm:text-base"
-              >
-                <Download className="w-4 h-4" />
-                Download Resume
-              </a>
-              
-              <a 
-                href="#contact"
-                className="px-6 sm:px-8 py-3 sm:py-4 bg-transparent border-2 border-gray-400 text-gray-300 font-semibold rounded-xl hover:bg-gray-800 hover:border-gray-300 transition-all duration-300 flex items-center justify-center gap-2 text-sm sm:text-base"
-              >
-                <Mail className="w-4 h-4" />
-                Get in Touch
-              </a>
-            </motion.div>
-
-            {/* Social Links */}
-            <motion.div 
-              className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 pt-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.2, duration: 0.6 }}
-            >
-              <span className="text-sm sm:text-base text-gray-400 text-center sm:text-left">Follow me:</span>
-              <div className="flex gap-2 sm:gap-3">
-                {[
-                  { icon: Github, href: personalInfo.social.github, label: "GitHub" },
-                  { icon: Linkedin, href: personalInfo.social.linkedin, label: "LinkedIn" },
-                  { icon: Twitter, href: personalInfo.social.twitter, label: "Twitter" },
-                ].map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="w-10 h-10 sm:w-11 sm:h-11 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl flex items-center justify-center text-gray-400 hover:text-white active:text-white hover:bg-white/10 active:bg-white/10 transition-all duration-300 hover:scale-105 active:scale-95 touch-manipulation"
+              <div className="flex min-h-11 items-center justify-center lg:justify-start">
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={currentRole}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -16 }}
+                    transition={{ duration: 0.45, ease: "easeOut" }}
+                    className="text-2xl font-semibold text-gray-200 sm:text-3xl"
                   >
-                    <social.icon className="w-5 h-5 sm:w-6 sm:h-6" />
-                  </a>
-                ))}
-              </div>
-            </motion.div>
-          </motion.div>
-
-          {/* Right Column - Visual Content */}
-          <motion.div 
-            className="relative flex justify-center order-1 lg:order-2"
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-          >
-            {/* Main Profile Card */}
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-6 sm:p-8 relative overflow-hidden group max-w-sm w-full">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-600/10 opacity-50 group-hover:opacity-70 transition-opacity duration-500" />
-              
-              {/* Profile Image */}
-              <div className="relative">
-                <motion.div 
-                  className="relative mx-auto w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-3xl overflow-hidden"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-600/20" />
-                  <Image
-                    src={personalInfo.avatar}
-                    alt={personalInfo.name}
-                    width={256}
-                    height={256}
-                    className="w-full h-full object-cover object-top"
-                    style={{ objectPosition: '50% 15%' }}
-                    priority
-                  />
-                </motion.div>
-                
-                {/* Profile Info */}
-                <div className="text-center mt-6 space-y-2">
-                  <h3 className="text-lg sm:text-xl font-semibold text-white">{personalInfo.name}</h3>
-                  <p className="text-sm sm:text-base text-gray-400">{personalInfo.title}</p>
-                  <div className="flex items-center justify-center gap-1 text-xs sm:text-sm text-gray-400">
-                    <MapPin className="w-3 h-3 sm:w-4 sm:h-4" />
-                    {personalInfo.location}
-                  </div>
-                </div>
+                    {roles[currentRole]}
+                  </motion.p>
+                </AnimatePresence>
               </div>
             </div>
 
-            {/* Floating Achievement Cards - Better positioned for mobile */}
-            <motion.div
-              className="absolute -top-4 -left-2 sm:-top-6 sm:-left-6 z-10"
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 1.4, duration: 0.6 }}
-            >
-            </motion.div>
+            <p className="mx-auto max-w-2xl text-base leading-8 text-gray-300 sm:text-lg lg:mx-0">
+              {personalInfo.description}
+            </p>
+          </div>
 
-            <motion.div
-              className="absolute -bottom-4 -right-2 sm:-bottom-6 sm:-right-6 z-10"
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 1.6, duration: 0.6 }}
-            >
-              <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl sm:rounded-2xl p-2 sm:p-3 text-white">
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  <Users className="w-3 h-3 sm:w-4 sm:h-4 text-blue-500 flex-shrink-0" />
-                  <span className="text-xs sm:text-sm font-medium whitespace-nowrap">Software Developer</span>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {heroStats.map((stat) => {
+              const Icon = stat.icon
+              return (
+                <div
+                  key={stat.label}
+                  className={`rounded-lg border p-4 text-left ${stat.className}`}
+                >
+                  <Icon className="mb-3 h-5 w-5" />
+                  <div className="text-2xl font-bold text-white">{stat.value}</div>
+                  <div className="mt-1 text-xs font-medium uppercase tracking-wide text-gray-400">
+                    {stat.label}
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
-      </div>
+              )
+            })}
+          </div>
 
-      {/* Scroll Indicator */}
-      {/* Scroll Indicator - Hidden on mobile */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 hidden md:block"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2, duration: 1 }}
-      >
-        <motion.div
-          className="w-6 h-10 border-2 border-gray-400 rounded-full flex justify-center cursor-pointer hover:border-gray-300 transition-colors"
-          animate={{ opacity: [0.5, 1, 0.5] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          onClick={() => {
-            const aboutSection = document.getElementById('about')
-            if (aboutSection) {
-              aboutSection.scrollIntoView({ behavior: 'smooth' })
-            }
-          }}
-        >
-          <motion.div
-            className="w-1 h-3 bg-gray-400 rounded-full mt-2"
-            animate={{ y: [0, 12, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-          />
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a
+              href="#projects"
+              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-gray-200"
+            >
+              View Projects
+              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+            </a>
+            <a
+              href={personalInfo.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-gray-200 transition hover:border-white/30 hover:bg-white/[0.08]"
+            >
+              <Download className="h-4 w-4" />
+              Resume
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 px-6 py-3 text-sm font-semibold text-gray-200 transition hover:border-emerald-400/40 hover:bg-emerald-400/10"
+            >
+              <Mail className="h-4 w-4" />
+              Contact
+            </a>
+          </div>
+
+          <div className="flex items-center justify-center gap-3 pt-1 lg:justify-start">
+            {socialLinks.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-gray-400 transition hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+              >
+                <social.icon className="h-5 w-5" />
+              </a>
+            ))}
+          </div>
         </motion.div>
-      </motion.div>
+
+        <motion.div
+          className="mx-auto w-full max-w-md lg:mx-0 lg:justify-self-end"
+          initial={{ opacity: 0, x: 36 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.15, duration: 0.7, ease: "easeOut" }}
+        >
+          <div className="rounded-lg border border-white/10 bg-white/[0.04] p-4 shadow-2xl shadow-black/40 backdrop-blur">
+            <div className="overflow-hidden rounded-lg border border-white/10 bg-gray-950">
+              <Image
+                src={getAssetPath(personalInfo.avatar)}
+                alt={personalInfo.name}
+                width={520}
+                height={620}
+                className="aspect-[4/5] h-auto w-full object-cover object-top"
+                priority
+              />
+            </div>
+
+            <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-lg font-semibold text-white">{personalInfo.title}</p>
+                <p className="mt-1 text-sm text-gray-400">{personalInfo.subtitle}</p>
+              </div>
+              {/* <div className="rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-sm font-medium text-emerald-200">
+                Product-focused UI
+              </div> */}
+            </div>
+          </div>
+        </motion.div>
+      </div>
     </section>
   )
 }

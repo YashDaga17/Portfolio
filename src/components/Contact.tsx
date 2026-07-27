@@ -11,13 +11,11 @@ import {
   Github, 
   Linkedin, 
   Twitter, 
-  Instagram,
   Send,
   Calendar,
   MessageCircle,
   ExternalLink,
   Download,
-  Coffee,
   Briefcase,
   CheckCircle
 } from 'lucide-react'
@@ -55,8 +53,8 @@ export default function Contact() {
       )
       const mailtoLink = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`
       
-      // Small delay for better UX
-      await new Promise(resolve => setTimeout(resolve, 1500))
+      // Small delay keeps the state change visible before opening the email client.
+      await new Promise(resolve => setTimeout(resolve, 700))
       
       // Open email client
       window.open(mailtoLink, '_blank')
@@ -95,33 +93,26 @@ export default function Contact() {
       url: personalInfo.social.github, 
       icon: Github, 
       color: 'hover:text-gray-300',
-      description: 'View my code'
+      description: 'View code'
     },
     { 
       name: 'LinkedIn', 
       url: personalInfo.social.linkedin, 
       icon: Linkedin, 
       color: 'hover:text-blue-400',
-      description: 'Connect professionally'
+      description: 'Connect'
     },
     { 
-      name: 'Twitter', 
+      name: 'X',
       url: personalInfo.social.twitter, 
       icon: Twitter, 
       color: 'hover:text-blue-400',
-      description: 'Follow my thoughts'
-    },
-    { 
-      name: 'Instagram', 
-      url: personalInfo.social.instagram, 
-      icon: Instagram, 
-      color: 'hover:text-pink-400',
-      description: 'See my life'
+      description: 'Updates'
     }
   ]
 
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-950">
+    <section id="contact" className="bg-[#080808] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div className="max-w-6xl mx-auto">
         <motion.div
           variants={staggerContainer}
@@ -132,15 +123,16 @@ export default function Contact() {
         >
           <motion.h2
             variants={fadeInUp}
-            className="text-4xl md:text-5xl font-bold text-white mb-4"
+            className="mb-4 text-3xl font-bold tracking-normal text-white sm:text-4xl md:text-5xl"
           >
-            Let&apos;s <span className="text-gray-400">Connect</span>
+            Let&apos;s Connect
           </motion.h2>
           <motion.p
             variants={fadeInUp}
-            className="text-xl text-gray-300 max-w-2xl mx-auto"
+            className="mx-auto max-w-2xl text-base leading-8 text-gray-300 sm:text-lg"
           >
-            Ready to bring your ideas to life? Let&apos;s discuss your next project and create something extraordinary together.
+            Open to conversations around frontend engineering, full-stack product
+            work, portfolio reviews, and practical collaboration.
           </motion.p>
         </motion.div>
 
@@ -155,15 +147,15 @@ export default function Contact() {
           >
             {/* Quick Contact */}
             <motion.div variants={fadeInUp}>
-              <Card className="p-8 bg-gray-900/50 border-gray-700/50">
+              <Card className="border-white/10 bg-white/[0.04] p-8">
                 <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                  <MessageCircle className="w-6 h-6 text-blue-500" />
+                  <MessageCircle className="w-6 h-6 text-sky-300" />
                   Get in Touch
                 </h3>
                 
                 <div className="space-y-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-white/10 bg-gray-950">
                       <Mail className="w-5 h-5 text-gray-300" />
                     </div>
                     <div>
@@ -178,7 +170,7 @@ export default function Contact() {
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-white/10 bg-gray-950">
                       <MapPin className="w-5 h-5 text-gray-300" />
                     </div>
                     <div>
@@ -192,9 +184,9 @@ export default function Contact() {
 
             {/* Quick Actions */}
             <motion.div variants={fadeInUp}>
-              <Card className="p-8 bg-gray-900/50 border-gray-700/50">
+              <Card className="border-white/10 bg-white/[0.04] p-8">
                 <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                  <Briefcase className="w-6 h-6 text-green-500" />
+                  <Briefcase className="w-6 h-6 text-emerald-300" />
                   Quick Actions
                 </h3>
                 
@@ -206,7 +198,7 @@ export default function Contact() {
                     <a href={personalInfo.resume} target="_blank" rel="noopener noreferrer">
                       <Download className="w-5 h-5" />
                       <div className="text-center">
-                        <div className="font-semibold">Download Resume</div>
+                        <div className="font-semibold">Resume</div>
                         <div className="text-xs opacity-80">Latest version</div>
                       </div>
                     </a>
@@ -215,47 +207,35 @@ export default function Contact() {
                   <Button
                     asChild
                     variant="outline"
-                    className="bg-transparent border-gray-600 text-gray-300 hover:bg-gray-800 h-auto p-4 flex-col gap-2"
+                    className="h-auto flex-col gap-2 border-white/10 bg-transparent p-4 text-gray-300 hover:bg-white/[0.08]"
                   >
                     <a href="https://topmate.io/yash_daga17" target="_blank" rel="noopener noreferrer">
                       <Calendar className="w-5 h-5" />
                       <div className="text-center">
                         <div className="font-semibold">Schedule Call</div>
-                        <div className="text-xs opacity-80">Let&apos;s chat</div>
+                        <div className="text-xs opacity-80">Topmate</div>
                       </div>
                     </a>
                   </Button>
-                </div>
-
-                {/* Coffee Chat */}
-                <div className="mt-6 p-4 bg-amber-500/10 border border-amber-500/20 rounded-lg">
-                  <div className="flex items-center gap-3 mb-2">
-                    <Coffee className="w-5 h-5 text-amber-500" />
-                    <h4 className="text-white font-semibold">Coffee Chat?</h4>
-                  </div>
-                  <p className="text-gray-300 text-sm">
-                    I&apos;m always up for a coffee chat to discuss technology, projects, or career advice. 
-                    Reach out anytime!
-                  </p>
                 </div>
               </Card>
             </motion.div>
 
             {/* Social Links */}
             <motion.div variants={fadeInUp}>
-              <Card className="p-8 bg-gray-900/50 border-gray-700/50">
+              <Card className="border-white/10 bg-white/[0.04] p-8">
                 <h3 className="text-2xl font-bold text-white mb-6">
-                  Find Me Online
+                  Professional Links
                 </h3>
                 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid gap-4 sm:grid-cols-3">
                   {socialLinks.map((social) => (
                     <a
                       key={social.name}
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`group flex items-center gap-3 p-4 bg-gray-800/50 rounded-lg border border-gray-700/50 hover:border-gray-600/50 transition-all duration-300 ${social.color}`}
+                      className={`group flex items-center gap-3 rounded-lg border border-white/10 bg-gray-950 p-4 transition-all duration-300 hover:border-white/20 ${social.color}`}
                     >
                       <social.icon className="w-6 h-6 text-gray-400 group-hover:scale-110 transition-transform" />
                       <div>
@@ -281,10 +261,10 @@ export default function Contact() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
           >
-            <Card className="p-8 bg-gray-900/50 border-gray-700/50">
+            <Card className="border-white/10 bg-white/[0.04] p-8">
               <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                <Send className="w-6 h-6 text-blue-500" />
-                Send Message
+                <Send className="w-6 h-6 text-sky-300" />
+                Start a Conversation
               </h3>
               
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -300,8 +280,8 @@ export default function Contact() {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
-                      placeholder="Yash Daga"
+                      className="w-full rounded-lg border border-white/10 bg-gray-950 px-4 py-3 text-white placeholder-gray-500 transition-colors focus:border-emerald-400 focus:outline-none focus:ring-1 focus:ring-emerald-400"
+                      placeholder="Your name"
                     />
                   </div>
                   
@@ -316,8 +296,8 @@ export default function Contact() {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
-                      placeholder="dagayash7@gmail.com"
+                      className="w-full rounded-lg border border-white/10 bg-gray-950 px-4 py-3 text-white placeholder-gray-500 transition-colors focus:border-emerald-400 focus:outline-none focus:ring-1 focus:ring-emerald-400"
+                      placeholder="you@example.com"
                     />
                   </div>
                 </div>
@@ -333,8 +313,8 @@ export default function Contact() {
                     value={formData.subject}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
-                    placeholder="Let&apos;s discuss a project..."
+                    className="w-full rounded-lg border border-white/10 bg-gray-950 px-4 py-3 text-white placeholder-gray-500 transition-colors focus:border-emerald-400 focus:outline-none focus:ring-1 focus:ring-emerald-400"
+                    placeholder="Frontend role, project, or collaboration"
                   />
                 </div>
                 
@@ -349,8 +329,8 @@ export default function Contact() {
                     onChange={handleInputChange}
                     required
                     rows={5}
-                    className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors resize-vertical"
-                    placeholder="Tell me about your project or just say hello..."
+                    className="resize-vertical w-full rounded-lg border border-white/10 bg-gray-950 px-4 py-3 text-white placeholder-gray-500 transition-colors focus:border-emerald-400 focus:outline-none focus:ring-1 focus:ring-emerald-400"
+                    placeholder="Share the context, timeline, and what you would like to discuss."
                   />
                 </div>
                 
@@ -359,23 +339,23 @@ export default function Contact() {
                   disabled={isSubmitting}
                   className={`w-full py-4 text-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-all ${
                     submitStatus === 'success' 
-                      ? 'bg-green-600 hover:bg-green-700 text-white' 
+                      ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
                       : 'bg-white text-black hover:bg-gray-200'
                   }`}
                 >
                   {isSubmitting ? (
                     <>
                       <div className="w-5 h-5 border-2 border-gray-400 border-t-transparent rounded-full animate-spin mr-3" />
-                      Sending...
+                      Preparing...
                     </>
                   ) : submitStatus === 'success' ? (
                     <>
                       <CheckCircle className="w-5 h-5 mr-3" />
-                      Message Sent Successfully!
+                      Email Draft Opened
                     </>
                   ) : (
                     <>
-                      Send Message
+                      Open Email Draft
                       <Send className="w-5 h-5 ml-3" />
                     </>
                   )}
@@ -384,10 +364,10 @@ export default function Contact() {
               
               {/* Status Messages */}
               {submitStatus === 'success' && (
-                <div className="mt-6 p-4 bg-green-500/10 border border-green-500/20 rounded-lg">
-                  <p className="text-green-400 text-sm flex items-center">
+                <div className="mt-6 rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-4">
+                  <p className="flex items-center text-sm text-emerald-300">
                     <CheckCircle className="w-5 h-5 mr-2" />
-                    <strong>Email Client Opened!</strong> Your email client has been opened with the pre-filled message. Please send the email to complete your inquiry.
+                    <strong>Email draft opened.</strong>&nbsp;Please review and send it from your email app.
                   </p>
                 </div>
               )}
@@ -403,13 +383,6 @@ export default function Contact() {
                   </p>
                 </div>
               )}
-              
-              <div className="mt-8 p-4 bg-blue-500/10 border border-blue-500/20 rounded-lg">
-                <p className="text-blue-400 text-sm">
-                  💡 <strong>Pro tip:</strong> Include details about your project timeline, budget, 
-                  and specific requirements to get a more detailed response.
-                </p>
-              </div>
             </Card>
           </motion.div>
         </div>

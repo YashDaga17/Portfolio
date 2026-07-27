@@ -37,7 +37,7 @@ export interface Certificate {
 
 export interface Skill {
   name: string
-  category: 'Frontend' | 'Backend' | 'Database' | 'DevOps' | 'Mobile' | 'Design' | 'Version Control & Testing'
+  category: 'Frontend' | 'Backend' | 'Database' | 'DevOps' | 'Mobile' | 'Design' | 'Version Control & Testing' | 'AI & Data'
   level: 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert'
   icon?: string
   color?: string
@@ -75,7 +75,7 @@ export interface Project {
   live?: string
   demo?: string
   status: 'Completed' | 'In Progress' | 'Planned'
-  category: 'Library' | 'Game' | 'Other'
+  category: 'Web App' | 'AI Platform' | 'Client Build' | 'Developer Tool' | 'Mobile App' | 'Other'
   highlighted: boolean
 }
 
@@ -180,12 +180,12 @@ export interface Achievement {
 // Personal Information
 export const personalInfo: PersonalInfo = {
   name: "Yash Daga",
-  title: "Software Developer",
-  subtitle: "React.js & Next.js Developer",
-  description: "Software Developer with 2+ years of experience in React.js, Next.js, TypeScript, Azure, and REST APIs. Skilled in building scalable web applications, Agile workflows, UI/UX design, and performance optimization with tools like GitHub, Figma, and Kontent.ai.",
-  location: "HSR Layout, Bengaluru, Karnataka",
-  email: "dagayash17@gmail.com",
-  phone: "",
+  title: "Software Engineer",
+  subtitle: "TypeScript, Python & AI/LLM Integration",
+  description: "Software Engineer with expertise in TypeScript, Python, and integrating LLMs into robust full-stack platforms. Google Hackathon winner with a strong background in building cost-optimized AI pipelines, autonomous agents, and scalable front-end solutions.",
+  location: "Bengaluru, Karnataka, India",
+  email: "dagayash7@gmail.com",
+  phone: "9535417493",
   avatar: "/professional_avtar.png",
   resume: "https://drive.google.com/file/d/1Ir_bODg0SSnRjrYHycel30ml9s5YWVI0/view?usp=drive_link",
   social: {
@@ -195,10 +195,10 @@ export const personalInfo: PersonalInfo = {
     instagram: "https://www.instagram.com/_pixs__",
   },
   stats: {
-    experience: "2+",
+    experience: "3+",
     projects: "10+",
-    technologies: "15+",
-    contributions: "50+",
+    technologies: "20+",
+    contributions: "5+",
   }
 }
 
@@ -240,19 +240,70 @@ export const skills: Skill[] = [
   // Development Tools & CMS
   { name: "Jira", category: "DevOps", level: "Advanced", icon: "📋", color: "#0052CC" },
   { name: "Kontent.ai", category: "DevOps", level: "Advanced", icon: "📝", color: "#00C4CC" },
+  { name: "Postman", category: "DevOps", level: "Advanced", icon: "📮", color: "#FF6C37" },
+
+  // AI & Data Ecosystem
+  { name: "LangChain", category: "AI & Data", level: "Advanced", icon: "🔗", color: "#1C3C3C" },
+  { name: "Langfuse", category: "AI & Data", level: "Advanced", icon: "📊", color: "#4F46E5" },
+  { name: "Google Gemini", category: "AI & Data", level: "Advanced", icon: "✨", color: "#4285F4" },
+  { name: "Mistral OCR", category: "AI & Data", level: "Intermediate", icon: "👁️", color: "#FF7000" },
+  { name: "Tavily", category: "AI & Data", level: "Intermediate", icon: "🔍", color: "#6366F1" },
+  { name: "Claude", category: "AI & Data", level: "Advanced", icon: "🤖", color: "#D4A574" },
+
+  // Additional Languages & Backend
+  { name: "Python", category: "Backend", level: "Advanced", icon: "🐍", color: "#3776AB" },
+  { name: "FastAPI", category: "Backend", level: "Advanced", icon: "⚡", color: "#009688" },
+  { name: "Supabase", category: "Backend", level: "Advanced", icon: "⚡", color: "#3ECF8E" },
+  { name: "C", category: "Backend", level: "Intermediate", icon: "©️", color: "#A8B9CC" },
+  { name: "SQL", category: "Database", level: "Advanced", icon: "🗃️", color: "#336791" },
+  { name: "Bootstrap", category: "Frontend", level: "Advanced", icon: "🅱️", color: "#7952B3" },
 ]
 
 // Professional Experience
 export const experience: Experience[] = [
   {
+    id: "exp0a",
+    company: "Sutra AI",
+    position: "AI Engineer",
+    duration: "Feb 2026 - Present",
+    startDate: "2026-02",
+    location: "Bengaluru, Karnataka",
+    type: "Full-time",
+    description: "Building and optimizing AI pipelines with Python, Gemini, Langfuse, and LangChain. Focused on reducing latency and improving accuracy of LLM-powered verification systems.",
+    achievements: [
+      "Integrated pre-validation filters into the Python and Docker pipeline, achieving a reduction in latency while processing AI requests, leading to faster response times",
+      "Accelerated processing speed by implementing document batching and relevance routing, ensuring the Gemini model only analyzed targeted context for verification checks"
+    ],
+    technologies: ["Python", "Gemini", "Langfuse", "LangChain", "Docker"],
+    companyUrl: "https://sutra.ai"
+  },
+  {
+    id: "exp0b",
+    company: "Vaia x Hack2Skill Residency Program",
+    position: "AI Resident",
+    duration: "Nov 2025 - Jan 2026",
+    startDate: "2025-11",
+    endDate: "2026-01",
+    location: "Bengaluru, Karnataka",
+    type: "Contract",
+    description: "Automated financial analysis by building an AI platform that aggregates multi-source market data and generates investment-grade reports using Gemini, Mistral OCR, and Tavily.",
+    achievements: [
+      "Automated slow, manual financial analysis by building an AI platform that aggregates multi-source market data and generates investment-grade reports",
+      "Pioneered a Next.js application with FastAPI backend and Supabase database, incorporating Gemini and Mistral OCR for data tracking that improved data accuracy"
+    ],
+    technologies: ["Python", "Next.js", "Tailwind CSS", "Supabase", "Gemini", "Mistral OCR", "Tavily", "FastAPI"],
+    companyUrl: "https://hack2skill.com"
+  },
+  {
     id: "exp1",
     company: "Elanco",
     position: "Software Engineer",
-    duration: "Sep 2024 - Present",
+    duration: "Sep 2024 - Sep 2025",
     startDate: "2024-09",
+    endDate: "2025-09",
     location: "Bengaluru, Karnataka",
     type: "Full-time",
-    description: "Developing TypeScript and Next.js applications with Azure, Tailwind CSS, Kontent.ai, implementing performance optimizations, and building scalable frontend components with comprehensive test coverage.",
+    description: "Developed TypeScript and Next.js applications with Azure, Tailwind CSS, Kontent.ai, implementing performance optimizations, and building scalable frontend components with comprehensive test coverage.",
     achievements: [
       "Developed SKU TypeScript Frontend components by integrating Pear Commerce and Bazaarvoice reviews API, enabling listing reviews on Elanco products",
       "Refactored an internal Lister service in Next.js into modular components (API, models, clients, server) with comprehensive Jest test coverage, reducing technical debt and improving maintainability",
@@ -341,7 +392,7 @@ export const projects: Project[] = [
     github: "https://github.com/YashDaga17/newsapp",
     live: "https://yashdaga17.github.io/newsapp/",
     status: "Completed",
-    category: "Other",
+    category: "Web App",
     highlighted: true
   },
   {
@@ -366,7 +417,7 @@ export const projects: Project[] = [
     github: "https://github.com/YashDaga17/text-util-react",
     live: "https://yashdaga17.github.io/Text-Util-React/",
     status: "Completed", 
-    category: "Other",
+    category: "Developer Tool",
     highlighted: true
   },
   {
@@ -392,7 +443,31 @@ export const projects: Project[] = [
     github: "https://github.com/YashDaga17/careerboost",
     live: "https://careerboost.vercel.app",
     status: "Completed",
-    category: "Other",
+    category: "AI Platform",
+    highlighted: true
+  },
+  {
+    id: "proj5",
+    title: "RASEED",
+    description: "AI-powered receipt management platform using Next.js and Google Gemini 2.0, achieving 90%+ accuracy in processing receipts through photos, videos, and live camera for Google Wallet integration.",
+    longDescription: "RASEED is an intelligent receipt management platform built during the Google Agentic AI Day Hackathon. It uses Google Gemini 2.0 for multi-modal receipt processing (photos, videos, live camera), achieving 90%+ accuracy. Features include multilingual support (12+ languages), automated spending analytics, and Google Wallet integration, targeting 200M+ users.",
+    image: "/projects/raseed.jpg",
+    images: ["/projects/raseed.jpg"],
+    technologies: ["TypeScript", "Next.js", "Gemini API", "Firebase"],
+    features: [
+      "Multi-modal receipt processing (photos, videos, live camera)",
+      "90%+ accuracy with Google Gemini 2.0",
+      "Google Wallet integration",
+      "Multilingual support for 12+ languages",
+      "Automated spending analytics and budget tracking",
+      "Personalized financial insights for 200M+ Google Wallet users"
+    ],
+    challenges: "Processing diverse receipt formats across multiple input modes with high accuracy using AI.",
+    solution: "Leveraged Google Gemini 2.0 multi-modal capabilities for intelligent receipt parsing and data extraction.",
+    impact: "Google Hackathon Second Runner Up — targeting 200M+ Google Wallet users",
+    github: "https://github.com/YashDaga17/raseed-ai",
+    status: "Completed",
+    category: "AI Platform",
     highlighted: true
   },
   {
@@ -417,7 +492,7 @@ export const projects: Project[] = [
     github: "https://github.com/YashDaga17/bigtree-recruitment",
     live: "https://bigtreegroup.ca/",
     status: "Completed",
-    category: "Other", 
+    category: "Client Build",
     highlighted: true
   }
 ]
@@ -593,41 +668,7 @@ export const hackathons: Hackathon[] = [
 ]
 
 // Testimonials
-export const testimonials: Testimonial[] = [
-  {
-    id: "test1",
-    name: "Sarah Johnson",
-    position: "Engineering Manager",
-    company: "TechCorp Solutions",
-    content: "Yash is an exceptional developer who consistently delivers high-quality solutions. His ability to tackle complex problems and mentor junior developers makes him invaluable to any team.",
-    avatar: "/testimonials/sarah.jpg",
-    rating: 5,
-    date: "2023-11-15",
-    relationship: "Manager"
-  },
-  {
-    id: "test2",
-    name: "Michael Chen",
-    position: "CTO",
-    company: "StartupHub",
-    content: "Working with Yash was a game-changer for our startup. He delivered multiple projects on time and helped us scale from 0 to 100K users. His technical expertise is outstanding.",
-    avatar: "/testimonials/michael.jpg",
-    rating: 5,
-    date: "2023-10-22",
-    relationship: "Client"
-  },
-  {
-    id: "test3",
-    name: "Priya Sharma",
-    position: "Product Designer",
-    company: "DesignStudio",
-    content: "Yash has an excellent eye for detail and seamlessly translates designs into pixel-perfect, responsive interfaces. His collaboration skills are top-notch.",
-    avatar: "/testimonials/priya.jpg",
-    rating: 5,
-    date: "2023-09-30",
-    relationship: "Colleague"
-  }
-]
+export const testimonials: Testimonial[] = []
 
 // Certifications & Credentials - Real certificates
 export const certificates: Certificate[] = [
@@ -704,57 +745,57 @@ export const publications: Publication[] = [
 export const achievements: Achievement[] = [
   {
     id: "ach1",
-    title: "Winner - Smart India Hackathon 2023 National Finals",
+    title: "Second Runner Up — Google Agentic AI Day Hackathon",
     category: "Competition",
-    date: "2023-12",
-    organization: "Government of India & AICTE",
-    description: "Won 1st place in the national-level hackathon for solving government problem statement PS1664 on blockchain-based certificate verification.",
-    significance: "Recognized by government officials and received national media coverage for innovative blockchain solution."
+    date: "2025-07",
+    organization: "Google x Hack2Skill",
+    description: "Architected RASEED, an AI-powered receipt management platform using Next.js and Google Gemini 2.0, achieving 90%+ accuracy in processing receipts for Google Wallet integration.",
+    significance: "Competed and placed 3rd in a major Google-sponsored hackathon focused on agentic AI."
   },
   {
-    id: "ach2", 
-    title: "HashHacks 4.0 Winner - Smart Legal Advisor",
+    id: "ach2",
+    title: "Second Prize Winner — Protostars Cohort by Hashed Emergent",
     category: "Competition",
-    date: "2024-04",
-    organization: "Hash Define",
-    description: "Developed AI-powered legal assistant that won 1st place among 500+ participants in international hackathon.",
-    significance: "Featured in tech news and approached by legal tech startups for collaboration."
+    date: "2024-09",
+    organization: "Hashed Emergent",
+    description: "Built Sponsorship, a React-based in-game advertising platform for Minecraft servers during an 8-week hybrid program.",
+    significance: "Won 2nd place in an 8-week hybrid incubation program focused on Web3 gaming."
   },
   {
     id: "ach3",
-    title: "Dean's List - Academic Excellence",
-    category: "Academic",
-    date: "2021-12",
-    organization: "Mumbai University",
-    description: "Achieved Dean's List recognition for maintaining GPA above 8.5 and academic excellence in Computer Science program.",
-    significance: "Top 5% of students in the Computer Science program."
+    title: "First Prize Winner — Make4thon by MLH",
+    category: "Competition",
+    date: "2022-05",
+    organization: "Major League Hacking (MLH)",
+    description: "Conceptualized 'Pride World' featuring expert guidance and mini sessions for the LGBTQ+ community.",
+    significance: "Won 1st place at a Major League Hacking event."
   },
   {
     id: "ach4",
-    title: "Best Student Developer - GDSC Mumbai",
-    category: "Recognition",
-    date: "2022-05",
-    organization: "Google Developer Student Clubs",
-    description: "Recognized as the best student developer for contributions to open source projects and community building.",
-    significance: "Selected from 200+ active GDSC members across Mumbai region."
+    title: "Second Prize Winner — InnoApp Contest by HarmonyOS-VIT-AP Club",
+    category: "Competition",
+    date: "2021-11",
+    organization: "HarmonyOS-VIT-AP Club",
+    description: "Developed Med-Gen, a health-focused organ donation app on HarmonyOS.",
+    significance: "Won 2nd place in an app design contest."
   },
   {
     id: "ach5",
-    title: "Open Source Contributor - Hacktoberfest",
-    category: "Technical",
-    date: "2023-10",
-    organization: "DigitalOcean & GitHub",
-    description: "Successfully completed Hacktoberfest by contributing to 10+ open source projects with meaningful PRs.",
-    significance: "Contributed to popular repositories including React, Next.js ecosystem tools, and blockchain projects."
+    title: "B.Tech in Computer Science — CGPA 8.63",
+    category: "Academic",
+    date: "2024-05",
+    organization: "Vellore Institute of Technology, Amaravati",
+    description: "Graduated with a strong CGPA of 8.63/10 in Computer Science from VIT.",
+    significance: "Strong academic foundation in CS with coursework spanning DSA, ML, Cloud Computing, and Web Technologies."
   },
   {
     id: "ach6",
-    title: "Technical Excellence Award - Elanco",
-    category: "Professional",
-    date: "2024-11",
-    organization: "Elanco Animal Health",
-    description: "Recognized for implementing critical performance optimizations and leading TypeScript migration initiatives.",
-    significance: "First recipient of the award in the engineering team, resulted in 30% performance improvement."
+    title: "Published Research — Intelligent Parking Slot Identification",
+    category: "Technical",
+    date: "2023-11",
+    organization: "Scopus-Indexed Q3 Journal",
+    description: "Co-authored a Scopus-indexed journal paper on an intelligent Raspberry Pi-based parking slot identification system.",
+    significance: "Published research indexed in Scopus, demonstrating ability to contribute to academic literature."
   }
 ]
 

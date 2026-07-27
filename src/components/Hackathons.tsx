@@ -22,6 +22,53 @@ import {
 } from 'lucide-react'
 import { fadeInUp, staggerContainer } from '@/lib/utils'
 
+const awardCount = hackathons.filter((hackathon) =>
+  Boolean(hackathon.award) || /winner|prize|runner/i.test(hackathon.position)
+).length
+
+const latestAwardYear = hackathons[0]?.date?.split('-')[0] ?? 'Recent'
+
+const hackathonStats = [
+  { value: `${hackathons.length}`, label: 'Featured Events' },
+  { value: `${awardCount}`, label: 'Awarded Builds' },
+  { value: `${new Set(hackathons.map((hackathon) => hackathon.type)).size}`, label: 'Formats' },
+  { value: latestAwardYear, label: 'Latest Award' },
+]
+
+const getAwardBadge = (position: string, award?: string) => {
+  const normalized = `${position} ${award ?? ''}`.toLowerCase()
+
+  if (normalized.includes('runner') || normalized.includes('3rd') || normalized.includes('third')) {
+    return {
+      label: award ?? '3rd Place',
+      className: 'bg-amber-600 text-white',
+      icon: Award,
+    }
+  }
+
+  if (normalized.includes('2nd') || normalized.includes('second')) {
+    return {
+      label: award ?? '2nd Place',
+      className: 'bg-slate-500 text-white',
+      icon: Award,
+    }
+  }
+
+  if (normalized.includes('1st') || normalized.includes('first') || normalized.includes('winner')) {
+    return {
+      label: award ?? 'Winner',
+      className: 'bg-yellow-600 text-white',
+      icon: Trophy,
+    }
+  }
+
+  return {
+    label: position,
+    className: 'bg-blue-600 text-white',
+    icon: Target,
+  }
+}
+
 export default function Hackathons() {
   const [displayCount, setDisplayCount] = useState(2)
   const itemsPerPage = 1
@@ -34,7 +81,7 @@ export default function Hackathons() {
   }
 
   return (
-    <section id="hackathons" className="py-20 px-4 sm:px-6 lg:px-8 bg-black">
+    <section id="hackathons" className="bg-black px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div className="max-w-7xl mx-auto">
         <motion.div
           variants={staggerContainer}
@@ -45,71 +92,51 @@ export default function Hackathons() {
         >
           <motion.h2
             variants={fadeInUp}
-            className="text-4xl md:text-5xl font-bold text-white mb-4"
+            className="mb-4 text-3xl font-bold tracking-normal text-white sm:text-4xl md:text-5xl"
           >
-            Hackathon <span className="text-gray-400">Achievements</span>
+            Hackathon Achievements
           </motion.h2>
           <motion.p
             variants={fadeInUp}
-            className="text-xl text-gray-300 max-w-2xl mx-auto mb-8"
+            className="mx-auto mb-8 max-w-2xl text-base leading-8 text-gray-300 sm:text-lg"
           >
-            Competitive programming and rapid prototyping victories that showcase innovation under pressure
+            Rapid product builds, clear technical ownership, and award-winning
+            outcomes across AI, Web3, healthcare, and mobile ideas.
           </motion.p>
 
           {/* Stats */}
           <motion.div
             variants={fadeInUp}
-            className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-2xl mx-auto"
+            className="mx-auto grid max-w-2xl grid-cols-2 gap-4 md:grid-cols-4"
           >
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">10+</div>
-              <div className="text-gray-400 text-sm">Hackathons</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">5</div>
-              <div className="text-gray-400 text-sm">Wins</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">2</div>
-              <div className="text-gray-400 text-sm">National Level</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">500+</div>
-              <div className="text-gray-400 text-sm">Participants Beaten</div>
-            </div>
+            {hackathonStats.map((stat) => (
+              <div key={stat.label} className="rounded-lg border border-white/10 bg-white/[0.04] p-4 text-center">
+                <div className="mb-1 text-2xl font-bold text-white">{stat.value}</div>
+                <div className="text-xs font-medium uppercase tracking-wide text-gray-400">{stat.label}</div>
+              </div>
+            ))}
           </motion.div>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {displayedHackathons.map((hackathon) => (
             <div key={hackathon.id}>
-              <Card className="group h-full bg-gray-900/50 border-gray-700/50 overflow-hidden hover:bg-gray-900/70 hover:border-gray-600/50 transition-all duration-500">
+              <Card className="group h-full overflow-hidden border-white/10 bg-white/[0.04] transition-all duration-500 hover:border-white/20">
                 {/* Header */}
-                <div className="relative p-6 bg-gradient-to-br from-gray-800 to-gray-900">
+                <div className="bg-gradient-to-br from-gray-900 to-gray-950 p-6">
                   {/* Award Badge */}
-                  <div className="absolute top-4 right-4">
-                    {hackathon.position === 'Winner' || hackathon.position === '1st Place' ? (
-                      <Badge className="bg-yellow-600 text-white">
-                        <Trophy className="w-3 h-3 mr-1" />
-                        Winner
-                      </Badge>
-                    ) : hackathon.position === '2nd Place' || hackathon.position === '2nd Runner-up' ? (
-                      <Badge className="bg-gray-500 text-white">
-                        <Award className="w-3 h-3 mr-1" />
-                        2nd Place
-                      </Badge>
-                    ) : hackathon.position === '3rd Place' || hackathon.position === '2nd Runner-up' ? (
-                      <Badge className="bg-amber-600 text-white">
-                        <Award className="w-3 h-3 mr-1" />
-                        3rd Place
-                      </Badge>
-                    ) : (
-                      <Badge className="bg-blue-600 text-white">
-                        <Target className="w-3 h-3 mr-1" />
-                        Finalist
-                      </Badge>
-                    )}
-                  </div>
+                  {(() => {
+                    const badge = getAwardBadge(hackathon.position, hackathon.award)
+                    const Icon = badge.icon
+                    return (
+                      <div className="mb-5 flex justify-end">
+                        <Badge className={badge.className}>
+                          <Icon className="mr-1 h-3 w-3" />
+                          {badge.label}
+                        </Badge>
+                      </div>
+                    )
+                  })()}
 
                   <div className="space-y-3">
                     <h3 className="text-2xl font-bold text-white group-hover:text-gray-300 transition-colors">
@@ -118,17 +145,10 @@ export default function Hackathons() {
                     <div className="text-gray-300 font-medium">
                       Organized by {hackathon.organizer}
                     </div>
-                    
-                    {hackathon.award && (
-                      <div className="inline-flex items-center gap-2 bg-yellow-600/20 text-yellow-400 px-3 py-1 rounded-full text-sm font-medium">
-                        <Trophy className="w-4 h-4" />
-                        {hackathon.award}
-                      </div>
-                    )}
                   </div>
                 </div>
 
-                <div className="p-6 space-y-6">
+                <div className="space-y-6 p-6">
                   {/* Event Details */}
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div className="flex items-center gap-2 text-gray-300">
@@ -175,7 +195,7 @@ export default function Hackathons() {
                           <Badge
                             key={tech}
                             variant="secondary"
-                            className="bg-gray-800 text-gray-300 text-xs"
+                            className="bg-gray-950 text-xs text-gray-300"
                           >
                             {tech}
                           </Badge>
@@ -215,7 +235,7 @@ export default function Hackathons() {
                         asChild
                         variant="outline"
                         size="sm"
-                        className="flex-1 bg-transparent border-gray-600 text-gray-300 hover:bg-gray-800"
+                        className="flex-1 border-white/10 bg-transparent text-gray-300 hover:bg-white/[0.08]"
                       >
                         <a
                           href={hackathon.project.github}
@@ -285,15 +305,15 @@ export default function Hackathons() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="text-center mt-16 p-8 bg-gray-900/50 rounded-2xl border border-gray-700/50"
+          className="mt-16 rounded-lg border border-white/10 bg-white/[0.04] p-8 text-center"
         >
           <Trophy className="w-12 h-12 text-yellow-500 mx-auto mb-4" />
           <h3 className="text-2xl font-bold text-white mb-4">
-            Ready for the Next Challenge
+            Built under pressure, shaped for users
           </h3>
           <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-            I thrive in competitive environments and love solving complex problems under time pressure. 
-            Looking for a team member who can deliver innovative solutions quickly?
+            These projects reflect how I break down ambiguous ideas quickly,
+            align a team around the core experience, and ship a working demo.
           </p>
           <Button
             asChild

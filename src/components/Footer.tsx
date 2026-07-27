@@ -6,12 +6,9 @@ import {
   Github, 
   Linkedin, 
   Twitter, 
-  Instagram,
   Mail,
   MapPin,
-  Heart,
   Code,
-  Coffee,
   ArrowUp,
   ExternalLink
 } from 'lucide-react'
@@ -27,8 +24,7 @@ export default function Footer() {
   const socialLinks = [
     { name: 'GitHub', url: personalInfo.social.github, icon: Github },
     { name: 'LinkedIn', url: personalInfo.social.linkedin, icon: Linkedin },
-    { name: 'Twitter', url: personalInfo.social.twitter, icon: Twitter },
-    { name: 'Instagram', url: personalInfo.social.instagram, icon: Instagram }
+    { name: 'X', url: personalInfo.social.twitter, icon: Twitter }
   ]
 
   const quickLinks = [
@@ -47,7 +43,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="bg-black border-t border-gray-800">
+    <footer className="border-t border-white/10 bg-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Footer Content */}
         <div className="pt-16 pb-8">
@@ -65,8 +61,8 @@ export default function Footer() {
                   {personalInfo.name}
                 </h3>
                 <p className="text-gray-400 mb-4">
-                  {personalInfo.title} passionate about creating innovative solutions 
-                  and building exceptional digital experiences.
+                  {personalInfo.title} focused on React, Next.js, TypeScript,
+                  and practical product engineering.
                 </p>
                 <div className="space-y-2 text-sm">
                   <div className="flex items-center gap-2 text-gray-400">
@@ -93,10 +89,10 @@ export default function Footer() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-700 hover:text-white transition-all duration-300 group"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-gray-400 transition-all duration-300 hover:bg-white/[0.08] hover:text-white"
                     aria-label={social.name}
                   >
-                    <social.icon className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                    <social.icon className="w-5 h-5" />
                   </a>
                 ))}
               </div>
@@ -159,55 +155,34 @@ export default function Footer() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="py-8 border-t border-gray-800"
+          className="border-t border-white/10 py-8"
         >
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             {/* Copyright */}
-            <div className="flex items-center gap-2 text-gray-400 text-sm">
+            <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-gray-400 md:justify-start">
               <span>© {currentYear} {personalInfo.name}. All rights reserved.</span>
-              <span className="flex items-center gap-1">
-                Made with <Heart className="w-4 h-4 text-red-500 fill-current" /> and 
-                <Code className="w-4 h-4" /> 
-              </span>
+              <span className="flex items-center gap-1">Built with <Code className="w-4 h-4" /> Next.js</span>
             </div>
 
             {/* Fun Stats */}
             <div className="flex items-center gap-6 text-gray-400 text-sm">
               <div className="flex items-center gap-2">
-                <Coffee className="w-4 h-4" />
-                <span>Powered by coffee</span>
-              </div>
-              <div className="flex items-center gap-2">
                 <Code className="w-4 h-4" />
-                <span>Built with Next.js</span>
+                <span>React and TypeScript</span>
               </div>
             </div>
 
             {/* Back to Top */}
             <button
               onClick={scrollToTop}
-              className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-700 hover:text-white transition-all duration-300 group"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-gray-400 transition-all duration-300 hover:bg-white/[0.08] hover:text-white"
               aria-label="Back to top"
             >
-              <ArrowUp className="w-5 h-5 group-hover:scale-110 transition-transform" />
+              <ArrowUp className="w-5 h-5" />
             </button>
           </div>
         </motion.div>
 
-        {/* Hidden Easter Egg */}
-        <div className="py-4 text-center">
-          <p className="text-gray-600 text-xs">
-            🚀 Looking for the source code? Check out my{' '}
-            <a 
-              href={personalInfo.social.github} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white transition-colors"
-            >
-              GitHub
-            </a>
-          </p>
-        </div>
       </div>
     </footer>
   )

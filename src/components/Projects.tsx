@@ -19,7 +19,16 @@ import {
 } from 'lucide-react'
 import { fadeInUp, staggerContainer, scaleIn } from '@/lib/utils'
 
-const categories = ['All', 'Library', 'Game']
+const categories = ['All', ...Array.from(new Set(projects.map((project) => project.category)))]
+
+const categoryStyles: Record<string, string> = {
+  'AI Platform': 'from-emerald-500/20 via-sky-500/10 to-gray-950',
+  'Client Build': 'from-amber-500/20 via-emerald-500/10 to-gray-950',
+  'Developer Tool': 'from-violet-500/20 via-sky-500/10 to-gray-950',
+  'Web App': 'from-sky-500/20 via-emerald-500/10 to-gray-950',
+  'Mobile App': 'from-rose-500/20 via-amber-500/10 to-gray-950',
+  Other: 'from-gray-700/30 via-gray-800/30 to-gray-950',
+}
 
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState('All')
@@ -43,7 +52,7 @@ export default function Projects() {
   }
 
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-950">
+    <section id="projects" className="bg-[#080808] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div className="max-w-7xl mx-auto">
         <motion.div
           variants={staggerContainer}
@@ -54,15 +63,16 @@ export default function Projects() {
         >
           <motion.h2
             variants={fadeInUp}
-            className="text-4xl md:text-5xl font-bold text-white mb-4"
+            className="mb-4 text-3xl font-bold tracking-normal text-white sm:text-4xl md:text-5xl"
           >
-            Featured <span className="text-gray-400">Projects</span>
+            Selected Projects
           </motion.h2>
           <motion.p
             variants={fadeInUp}
-            className="text-xl text-gray-300 max-w-2xl mx-auto mb-8"
+            className="mx-auto mb-8 max-w-2xl text-base leading-8 text-gray-300 sm:text-lg"
           >
-            A showcase of my technical skills and creative problem-solving through real-world projects
+            Product-focused builds across web apps, AI tooling, utility interfaces,
+            and client-facing pages.
           </motion.p>
 
           {/* Category Filter */}
@@ -74,10 +84,10 @@ export default function Projects() {
               <button
                 key={category}
                 onClick={() => handleCategoryChange(category)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                className={`inline-flex items-center rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
                   selectedCategory === category
                     ? 'bg-white text-black'
-                    : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
+                    : 'border border-white/10 bg-white/[0.04] text-gray-300 hover:bg-white/[0.08]'
                 }`}
               >
                 <Filter className="w-3 h-3 inline mr-2" />
@@ -96,11 +106,24 @@ export default function Projects() {
         >
           {displayedProjects.map((project) => (
             <motion.div key={project.id} variants={scaleIn}>
-              <Card className="group h-full bg-gray-900/50 border-gray-700/50 overflow-hidden hover:bg-gray-900/70 hover:border-gray-600/50 transition-all duration-500">
+              <Card className="group h-full overflow-hidden border-white/10 bg-white/[0.04] transition-all duration-500 hover:border-white/20">
                 {/* Project Image */}
                 <div className="relative overflow-hidden aspect-video bg-gray-800">
-                  <div className="absolute inset-0 bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center">
-                    <Code className="w-16 h-16 text-gray-500" />
+                  <div className={`absolute inset-0 flex flex-col justify-between bg-gradient-to-br ${categoryStyles[project.category] ?? categoryStyles.Other} p-5`}>
+                    <div className="flex items-center justify-between">
+                      <Code className="h-9 w-9 text-white/70" />
+                      <span className="rounded-lg border border-white/10 bg-black/20 px-3 py-1 text-xs font-medium text-gray-200">
+                        {project.technologies[0]}
+                      </span>
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium uppercase tracking-wide text-gray-400">
+                        {project.category}
+                      </p>
+                      <p className="mt-2 line-clamp-2 text-2xl font-bold text-white">
+                        {project.title}
+                      </p>
+                    </div>
                   </div>
                   
                   {/* Status Badge */}
@@ -122,7 +145,7 @@ export default function Projects() {
                     <div className="absolute top-4 right-4">
                       <Badge className="bg-yellow-600 text-white">
                         <Star className="w-3 h-3 mr-1" />
-                        Featured
+                        Highlight
                       </Badge>
                     </div>
                   )}
@@ -134,7 +157,7 @@ export default function Projects() {
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-3 bg-white/20 rounded-full hover:bg-white/30 transition-colors"
+                        className="rounded-lg bg-white/20 p-3 transition-colors hover:bg-white/30"
                       >
                         <Github className="w-5 h-5 text-white" />
                       </a>
@@ -144,7 +167,7 @@ export default function Projects() {
                         href={project.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-3 bg-white/20 rounded-full hover:bg-white/30 transition-colors"
+                        className="rounded-lg bg-white/20 p-3 transition-colors hover:bg-white/30"
                       >
                         <ExternalLink className="w-5 h-5 text-white" />
                       </a>
@@ -154,7 +177,7 @@ export default function Projects() {
                         href={project.demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-3 bg-white/20 rounded-full hover:bg-white/30 transition-colors"
+                        className="rounded-lg bg-white/20 p-3 transition-colors hover:bg-white/30"
                       >
                         <Play className="w-5 h-5 text-white" />
                       </a>
@@ -166,10 +189,10 @@ export default function Projects() {
                   {/* Project Header */}
                   <div className="space-y-2">
                     <div className="flex items-start justify-between">
-                      <h3 className="text-xl font-bold text-white group-hover:text-gray-300 transition-colors">
+                      <h3 className="text-xl font-bold text-white transition-colors group-hover:text-gray-300">
                         {project.title}
                       </h3>
-                      <Badge variant="outline" className="text-xs bg-gray-800 border-gray-600">
+                      <Badge variant="outline" className="border-white/10 bg-gray-950 text-xs text-gray-300">
                         {project.category}
                       </Badge>
                     </div>
@@ -188,7 +211,7 @@ export default function Projects() {
                         <Badge
                           key={tech}
                           variant="secondary"
-                          className="bg-gray-800 text-gray-300 text-xs"
+                          className="bg-gray-950 text-xs text-gray-300"
                         >
                           {tech}
                         </Badge>
@@ -196,7 +219,7 @@ export default function Projects() {
                       {project.technologies.length > 4 && (
                         <Badge
                           variant="secondary"
-                          className="bg-gray-700 text-gray-400 text-xs"
+                          className="bg-gray-800 text-xs text-gray-400"
                         >
                           +{project.technologies.length - 4} more
                         </Badge>
@@ -241,7 +264,7 @@ export default function Projects() {
                         asChild
                         variant="outline"
                         size="sm"
-                        className="flex-1 bg-transparent border-gray-600 text-gray-300 hover:bg-gray-800"
+                        className="flex-1 border-white/10 bg-transparent text-gray-300 hover:bg-white/[0.08]"
                       >
                         <a href={project.github} target="_blank" rel="noopener noreferrer">
                           <Github className="w-4 h-4 mr-2" />
@@ -293,21 +316,21 @@ export default function Projects() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="text-center mt-16 p-8 bg-gray-900/50 rounded-2xl border border-gray-700/50"
+          className="mt-16 rounded-lg border border-white/10 bg-white/[0.04] p-8 text-center"
         >
           <h3 className="text-2xl font-bold text-white mb-4">
-            Have a Project in Mind?
+            Want to see how I approach product work?
           </h3>
           <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-            I&apos;m always excited to work on new challenges and innovative projects. 
-            Let&apos;s collaborate and build something amazing together.
+            The strongest projects here combine clear interfaces, practical APIs,
+            deployment discipline, and a bias toward shipping usable features.
           </p>
           <Button
             asChild
             className="bg-white text-black hover:bg-gray-200"
           >
             <a href="#contact">
-              Start a Project
+              Contact Me
               <Target className="w-4 h-4 ml-2" />
             </a>
           </Button>

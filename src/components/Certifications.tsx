@@ -20,6 +20,17 @@ import {
 } from 'lucide-react'
 import { fadeInUp, staggerContainer, scaleIn } from '@/lib/utils'
 
+const issuerCount = new Set(certificates.map((cert) => cert.issuer)).size
+const latestCertificateDate = certificates.map((cert) => cert.date).sort().pop() ?? 'Recent'
+const microsoftCertificateCount = certificates.filter((cert) => cert.issuer === 'Microsoft').length
+
+const certificationStats = [
+  { value: `${certificates.length}`, label: 'Credentials' },
+  { value: `${issuerCount}`, label: 'Issuers' },
+  { value: `${microsoftCertificateCount}`, label: 'Microsoft' },
+  { value: latestCertificateDate.split('-')[0], label: 'Latest Year' },
+]
+
 const getCertIcon = (certName: string) => {
   if (certName.toLowerCase().includes('aws') || certName.toLowerCase().includes('cloud')) {
     return Cloud
@@ -50,7 +61,7 @@ export default function Certifications() {
     setDisplayCount(prev => Math.min(prev + itemsPerPage, certificates.length))
   }
   return (
-    <section id="certifications" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-950">
+    <section id="certifications" className="bg-[#080808] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div className="max-w-7xl mx-auto">
         <motion.div
           variants={staggerContainer}
@@ -61,38 +72,29 @@ export default function Certifications() {
         >
           <motion.h2
             variants={fadeInUp}
-            className="text-4xl md:text-5xl font-bold text-white mb-4"
+            className="mb-4 text-3xl font-bold tracking-normal text-white sm:text-4xl md:text-5xl"
           >
-            Certifications & <span className="text-gray-400">Credentials</span>
+            Certifications & Credentials
           </motion.h2>
           <motion.p
             variants={fadeInUp}
-            className="text-xl text-gray-300 max-w-2xl mx-auto mb-8"
+            className="mx-auto mb-8 max-w-2xl text-base leading-8 text-gray-300 sm:text-lg"
           >
-            Professional certifications and credentials that validate my expertise across various technologies
+            Focused learning across Azure, Power Platform, full-stack development,
+            analytics, and product-oriented technical skills.
           </motion.p>
 
           {/* Stats */}
           <motion.div
             variants={fadeInUp}
-            className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-2xl mx-auto"
+            className="mx-auto grid max-w-2xl grid-cols-2 gap-4 md:grid-cols-4"
           >
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">{certificates.length}</div>
-              <div className="text-gray-400 text-sm">Certifications</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">5</div>
-              <div className="text-gray-400 text-sm">Cloud Platforms</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">15+</div>
-              <div className="text-gray-400 text-sm">Technologies</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">2025</div>
-              <div className="text-gray-400 text-sm">Latest Cert</div>
-            </div>
+            {certificationStats.map((stat) => (
+              <div key={stat.label} className="rounded-lg border border-white/10 bg-white/[0.04] p-4 text-center">
+                <div className="mb-1 text-2xl font-bold text-white">{stat.value}</div>
+                <div className="text-xs font-medium uppercase tracking-wide text-gray-400">{stat.label}</div>
+              </div>
+            ))}
           </motion.div>
         </motion.div>
 
@@ -107,19 +109,19 @@ export default function Certifications() {
             const IconComponent = getCertIcon(cert.name)
             return (
               <motion.div key={cert.id} variants={scaleIn}>
-                <Card className="group h-full bg-gray-900/50 border-gray-700/50 overflow-hidden hover:bg-gray-900/70 hover:border-gray-600/50 transition-all duration-500">
+                <Card className="group h-full overflow-hidden border-white/10 bg-white/[0.04] transition-all duration-500 hover:border-white/20">
                   {/* Certificate Header */}
-                  <div className="p-6 bg-gradient-to-br from-gray-800 to-gray-900">
+                  <div className="bg-gradient-to-br from-gray-900 to-gray-950 p-6">
                     <div className="flex items-start justify-between mb-4">
-                      <div className="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center">
-                        <IconComponent className="w-6 h-6 text-blue-400" />
+                      <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-sky-400/20 bg-sky-400/10">
+                        <IconComponent className="w-6 h-6 text-sky-300" />
                       </div>
                       <Badge 
                         variant="outline" 
-                        className="bg-green-600/20 text-green-400 border-green-600/30"
+                        className="border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
                       >
                         <CheckCircle className="w-3 h-3 mr-1" />
-                        Verified
+                        {cert.url || cert.credentialId ? 'Verifiable' : 'Completed'}
                       </Badge>
                     </div>
 
@@ -157,7 +159,7 @@ export default function Certifications() {
                           <Badge
                             key={skill}
                             variant="secondary"
-                            className="bg-gray-800 text-gray-300 text-xs"
+                            className="bg-gray-950 text-xs text-gray-300"
                           >
                             {skill}
                           </Badge>
@@ -172,7 +174,7 @@ export default function Certifications() {
                           asChild
                           variant="outline"
                           size="sm"
-                          className="w-full bg-transparent border-gray-600 text-gray-300 hover:bg-gray-800"
+                          className="w-full border-white/10 bg-transparent text-gray-300 hover:bg-white/[0.08]"
                         >
                           <a
                             href={cert.url}
@@ -217,15 +219,15 @@ export default function Certifications() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="text-center mt-16 p-8 bg-gray-900/50 rounded-2xl border border-gray-700/50"
+          className="mt-16 rounded-lg border border-white/10 bg-white/[0.04] p-8 text-center"
         >
           <Award className="w-12 h-12 text-blue-500 mx-auto mb-4" />
           <h3 className="text-2xl font-bold text-white mb-4">
-            Continuous Learning Journey
+            Continuous Learning
           </h3>
           <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-            I believe in continuous learning and staying updated with the latest technologies. 
-            These certifications represent my commitment to professional growth and expertise validation.
+            I keep my learning tied to practical engineering work: cloud fundamentals,
+            analytics, full-stack delivery, and tools that improve real projects.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
@@ -240,7 +242,7 @@ export default function Certifications() {
             <Button
               asChild
               variant="outline"
-              className="bg-transparent border-gray-600 text-gray-300 hover:bg-gray-800"
+              className="border-white/10 bg-transparent text-gray-300 hover:bg-white/[0.08]"
             >
               <a href="#projects">
                 See Projects
