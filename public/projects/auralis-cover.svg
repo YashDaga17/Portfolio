@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Auralis project preview</title>
+  <desc id="desc">Auralis, an autonomous creator intelligence system with persistent memory and specialized agents.</desc>
+  <defs>
+    <pattern id="grid" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M90 0H0V90" fill="none" stroke="#172a2b" stroke-width="1"/></pattern>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#65edc0" stop-opacity=".18"/><stop offset="1" stop-color="#5c93ff" stop-opacity=".02"/></linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="#070d10"/><rect width="1440" height="900" fill="url(#grid)"/>
+  <circle cx="1070" cy="430" r="350" fill="url(#glow)"/>
+  <path d="M185 322 260 278l75 44v87l-75 44-75-44z" fill="none" stroke="#5de9bc" stroke-width="3"/>
+  <path d="m221 359 39-22 39 22v45l-39 22-39-22z" fill="none" stroke="#5de9bc" stroke-opacity=".55" stroke-width="2"/>
+  <text x="390" y="390" fill="#e8ece1" font-family="ui-monospace,Menlo,monospace" font-size="92" letter-spacing="-6">AURALIS</text>
+  <text x="395" y="452" fill="#62e9bc" font-family="ui-monospace,Menlo,monospace" font-size="23" letter-spacing="5">CREATOR INTELLIGENCE SYSTEM</text>
+  <text x="395" y="525" fill="#9aa89f" font-family="Georgia,serif" font-size="30">Your context. Your voice. Always in motion.</text>
+  <rect x="1070" y="190" width="245" height="500" rx="8" fill="#0d141a" stroke="#374d66"/>
+  <text x="1100" y="235" fill="#ffc94f" font-family="ui-monospace,monospace" font-size="14">AUTONOMOUS TEAM</text>
+  <text x="1100" y="315" fill="#ffc94f" font-family="Georgia,serif" font-size="43">01</text><text x="1100" y="345" fill="#a0aec5" font-family="Georgia,serif" font-size="15">persistent memory</text>
+  <text x="1100" y="425" fill="#57e9bb" font-family="Georgia,serif" font-size="43">10</text><text x="1100" y="455" fill="#a0aec5" font-family="Georgia,serif" font-size="15">specialized agents</text>
+  <text x="1100" y="535" fill="#36d8dc" font-family="Georgia,serif" font-size="43">24/7</text><text x="1100" y="565" fill="#a0aec5" font-family="Georgia,serif" font-size="15">phone-first workflow</text>
+  <text x="1100" y="645" fill="#e8ece1" font-family="ui-monospace,monospace" font-size="18">RESEARCH / CREATE / LEARN</text>
+</svg>
